@@ -102,6 +102,16 @@ ul.q li.done .t{text-decoration:line-through;color:var(--mute)}
 .show.playing .leds i{background:#f2c14e;box-shadow:0 0 8px #f2c14e;animation:blink .9s steps(2) infinite}
 .show.playing .leds i:nth-child(2){animation-delay:.3s}.show.playing .leds i:nth-child(3){animation-delay:.6s}
 @keyframes blink{50%{opacity:.25}}
+.show::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:calc(var(--fl,0)*.55);
+  background:radial-gradient(60% 70% at 50% 45%,hsla(var(--hue,40),95%,70%,.9),transparent 70%)}
+.show::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:calc(.25 + var(--lv,0)*.75);
+  background:radial-gradient(35% 50% at 0% 100%,hsla(calc(var(--hue,40) + 120),90%,60%,.55),transparent 70%),radial-gradient(35% 50% at 100% 100%,hsla(calc(var(--hue,40) + 240),90%,60%,.55),transparent 70%),radial-gradient(30% 40% at 50% 0%,hsla(var(--hue,40),90%,65%,.35),transparent 70%)}
+.show>*{position:relative;z-index:1}
+.eq i{filter:brightness(calc(1 + var(--fl,0)*.8))}
+.mic{position:fixed;right:2vw;bottom:1.5vh;z-index:5;border:0;border-radius:999px;padding:8px 14px;font-weight:800;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;opacity:.35}
+.mic:hover,.mic.on{opacity:.8}.mic.on{background:rgba(31,138,76,.6)}
+@media (prefers-reduced-motion:reduce){.show::before{display:none}}
+
 @keyframes spin{to{transform:rotate(360deg)}}
 .sh-now .k{font-weight:900;color:var(--gold);font-size:clamp(18px,3vh,30px);margin:0}
 .team{display:inline-block;background:var(--gold);color:#3b0a10;font-weight:900;border-radius:999px;padding:.25em .9em;font-size:clamp(22px,4.4vh,44px);margin:1vh 0}
@@ -215,6 +225,7 @@ ul.q li.done .t{text-decoration:line-through;color:var(--mute)}
     </div>
   </div>
   <div class="sh-next"><h2>Tuir mai</h2><ol id="shList"></ol></div>
+  <button type="button" class="mic" id="micB">🎤 Son reasaun: Mate</button>
 </section>
 
 <script src="../supabase.js"></script>
@@ -338,11 +349,26 @@ $('extBtn').onclick=async()=>{const url=location.origin+location.pathname+'#disp
 /* ---------- TV display ---------- */
 const bars=36;$('eq').innerHTML='<i></i>'.repeat(bars);const eqBars=[...$('eq').children];
 let eqT=0,phase=0;
-function eqLoop(ts){requestAnimationFrame(eqLoop);if($('show').hidden||ts-eqT<80)return;eqT=ts;
-  const on=!!now.playing;phase+=.5;const beat=on?(Math.sin(ts/230)>0.6?1:.72):0;
-  eqBars.forEach((b,i)=>{const bass=Math.exp(-i/9),wave=.5+.5*Math.sin(phase*.7+i*.55);
-    const h=on?Math.min(100,8+beat*(30+60*bass)*(.45+.55*Math.random())+22*wave*Math.random()):4+2*Math.sin(ts/600+i*.4);
-    b.style.height=h.toFixed(1)+'%'})}
+/* light show: flashes with the music. With the microphone on (TV laptop), it follows the real sound in the room;
+   without it, it follows a simulated beat while a song is playing */
+let an=null,fbuf=null,lvlAvg=.05,flash=0,hue=0,lastBeat=0;
+async function micOn(){try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  const ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();an=ac.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.55;
+  ac.createMediaStreamSource(st).connect(an);fbuf=new Uint8Array(an.frequencyBinCount);$('micB').textContent='🎤 Son reasaun: Liga';$('micB').classList.add('on');return true}
+  catch(e){an=null;$('micB').textContent='🎤 Mikrofone la permite';return false}}
+function eqLoop(ts){requestAnimationFrame(eqLoop);if($('show').hidden||ts-eqT<50)return;eqT=ts;
+  const on=!!now.playing;let lv=0,bars=[];
+  if(an){an.getByteFrequencyData(fbuf);const n=eqBars.length;
+    for(let i=0;i<n;i++){const a=Math.floor(Math.pow(i/n,1.6)*60)+1,b=Math.floor(Math.pow((i+1)/n,1.6)*60)+2;let m=0;for(let k=a;k<b;k++)m=Math.max(m,fbuf[k]);bars.push(m/255)}
+    for(let k=1;k<7;k++)lv+=fbuf[k];lv/=6*255}
+  else{phase+=.5;const bt=on?(Math.sin(ts/230)>0.6?1:.55):0;lv=on?bt*.6:0;
+    eqBars.forEach((_,i)=>{const bass=Math.exp(-i/9),wave=.5+.5*Math.sin(phase*.7+i*.55);bars.push(on?Math.min(1,.08+bt*(.3+.6*bass)*(.45+.55*Math.random())+.22*wave*Math.random()):.04+.02*Math.sin(ts/600+i*.4))})}
+  eqBars.forEach((b,i)=>b.style.height=Math.max(4,bars[i]*100).toFixed(1)+'%');
+  /* beat = bass clearly above its recent average */
+  lvlAvg+=(lv-lvlAvg)*.06;
+  if(lv>.18&&lv>lvlAvg*1.28&&ts-lastBeat>180){lastBeat=ts;flash=Math.min(1,.5+(lv-lvlAvg)*2);hue=(hue+47)%360}
+  flash*=.86;const sh=$('show');
+  sh.style.setProperty('--fl',flash.toFixed(3));sh.style.setProperty('--hue',hue);sh.style.setProperty('--lv',Math.min(1,lv*1.4).toFixed(3))}
 requestAnimationFrame(eqLoop);
 /* record motion: spins like a DJ deck, with a scratch every few seconds, and a glow that pulses on the beat */
 let ang=0,spd=0,lastT=0,nextScratch=0,scratchEnd=0;
@@ -367,10 +393,11 @@ function renderShow(){if($('show').hidden)return;const q=queue().filter(r=>r.id!
 function goDisplay(){$('show').hidden=false;$('hero').hidden=true;$('pReq').hidden=$('pDj').hidden=true;
   if(!$('qr').firstChild&&window.QRCode){try{new QRCode($('qr'),{text:location.origin+location.pathname,width:360,height:360,correctLevel:QRCode.CorrectLevel.M})}catch(e){}}
   if(!$('ready')){const o=document.createElement('div');o.id='ready';
-    o.innerHTML='<div><div style="font-size:64px">📺🎄</div><h2>Ekrã display músika</h2><p>Book janela ne\'e ba TV ka projetór, depois klik <b>Prontu</b>. Lista no múzika ne\'ebé toka sei atualiza rasik.</p><button type="button" id="rGo">▶ Prontu</button></div>';
-    document.body.appendChild(o);$('rGo').onclick=async()=>{try{await document.documentElement.requestFullscreen()}catch(e){}o.remove()}}
+    o.innerHTML='<div><div style="font-size:64px">📺🎄</div><h2>Ekrã display músika</h2><p>Book janela ne\'e ba TV ka projetór, depois klik <b>Prontu</b>. Lista no múzika ne\'ebé toka sei atualiza rasik. Permite <b>mikrofone</b> atu naroman sira berkedip tuir son músika iha sala.</p><button type="button" id="rGo">▶ Prontu</button></div>';
+    document.body.appendChild(o);$('rGo').onclick=async()=>{try{await document.documentElement.requestFullscreen()}catch(e){}o.remove();micOn()}}
   renderShow()}
 
+$('micB').onclick=()=>{if(!an)micOn()};
 /* ---------- routing ---------- */
 async function route(){const h=location.hash;
   if(h==='#display'){goDisplay();return}
