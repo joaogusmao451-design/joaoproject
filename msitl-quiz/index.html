@@ -87,6 +87,7 @@ table.rp td.ok{color:#1b8a3a;font-weight:700}table.rp td.no{color:#c62828;font-w
 label:has(#edFile),#edNoLogo{display:none!important}
 </style>
 <style id="newlogo">/* new horizontal MSI Timor-Leste logo */.logo{height:50px!important;max-width:260px!important}.logo.lg{height:92px!important;max-width:min(480px,88vw)!important}#readyOv .rd-logo{height:84px!important}</style>
+<style id="tettheme">.theme .tet,.tet{white-space:normal!important}.tet{display:block;text-transform:none;font-style:italic;font-weight:600;letter-spacing:0;opacity:.9;font-size:.82em;margin-top:.15em;white-space:normal}</style>
 </head>
 <body>
 <style>
@@ -116,7 +117,7 @@ main{flex:1;display:flex;flex-direction:column;padding:12px 18px 24px;max-width:
 .msg{font-size:18px;color:var(--mute);max-width:520px}
 </style>
 <div id="app">
- <div class="bar"><span class="brand"><img id="logo" class="logo" alt="Logo" hidden><span id="brand">Benvindo mai MSI TL Quiz</span></span><span class="themebar">Honoring our journey · Celebrating our resilience · Inspiring our future</span><span class="tools" id="tools"></span></div>
+ <div class="bar"><span class="brand"><img id="logo" class="logo" alt="Logo" hidden><span id="brand">Benvindo mai MSI TL Quiz</span></span><span class="themebar">Honoring our journey · Celebrating our resilience · Inspiring our future<span class="tet">(Rekuinese ita nia Journada, Selebra ita nia Resiliensia no Inspira ita nia Futuru)</span></span><span class="tools" id="tools"></span></div>
  <main id="main"><div class="center"><h2>Karrega hela kuis…</h2><p class="msg">Liga hela ba tabela pontu.</p></div></main>
 </div>
 
@@ -353,7 +354,7 @@ function ranking(){
 }
 function setMain(key,html){if(key!==lastKey){lastKey=key;main.innerHTML=html;showLogo();initDemo();if(display)fitSoon();return true}return false}
 const LOGO='<img class="logo lg" alt="Logo" hidden>';
-const THEME='<p class="theme">Honoring our journey,<br>celebrating our resilience<br>and inspiring our future</p>';
+const THEME='<p class="theme">Honoring our journey,<br>celebrating our resilience<br>and inspiring our future<span class="tet">(Rekuinese ita nia Journada, Selebra ita nia Resiliensia no Inspira ita nia Futuru)</span></p>';
 
 /* ---------- boot ---------- */
 const failT=setTimeout(()=>{if(!state&&lastKey==='')setMain('fail','<div class="center"><h2>Seidauk liga</h2><p class="msg">Dadus kuis seidauk bele karrega. Asegura katak Ita tama ona iha claude.ai no internet estável, depois loke fali pájina ne\'e.</p></div>')},10000);
