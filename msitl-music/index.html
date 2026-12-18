@@ -257,7 +257,9 @@ async function loadAll(){const[a,b]=await Promise.all([sb.from('music_req').sele
 let tm=null;const soon=()=>{clearTimeout(tm);tm=setTimeout(loadAll,250)};
 sb.channel('music').on('postgres_changes',{event:'*',schema:'public',table:'music_req'},soon)
   .on('postgres_changes',{event:'*',schema:'public',table:'music_now'},p=>{if(p.new&&p.new.data){now=p.new.data;render()}}).subscribe();
-setInterval(loadAll,15000);
+/* the TV re-reads the list and the song playing every 2 seconds (no page reload, so fullscreen and the light show stay on) */
+setInterval(()=>{if(location.hash==='#display'&&!document.hidden)loadAll()},2000);
+setInterval(()=>{if(location.hash!=='#display')loadAll()},15000);
 const queue=()=>reqs.filter(r=>!r.played_at);
 function render(){renderReq();renderDj();renderShow()}
 
