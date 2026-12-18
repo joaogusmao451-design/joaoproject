@@ -348,12 +348,12 @@ requestAnimationFrame(eqLoop);
 /* record motion: spins like a DJ deck, with a scratch every few seconds, and a glow that pulses on the beat */
 let ang=0,spd=0,lastT=0,nextScratch=0,scratchEnd=0;
 function deckLoop(t){requestAnimationFrame(deckLoop);const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;if($('show').hidden)return;
-  const on=!!now.playing,target=on?200:0;
+  const on=!!now.playing,target=on?200:60;  /* always turning: slow while waiting, DJ speed while a song plays */
   if(on&&t>nextScratch){scratchEnd=t+900;nextScratch=t+7000+Math.random()*6000}
   if(on&&t<scratchEnd){const k=(scratchEnd-t)/900;spd=Math.sin(t/55)*900*k}
   else spd+=(target-spd)*Math.min(1,dt*(on?2.5:1.2));
   ang=(ang+spd*dt)%360;$('rec').style.transform=`rotate(${ang.toFixed(2)}deg)`;
-  const beat=on?Math.max(0,Math.sin(t/230)):0;$('glow').style.boxShadow=`0 0 ${(20+50*beat).toFixed(0)}px ${(4+10*beat).toFixed(0)}px rgba(242,193,78,${(.15+.45*beat).toFixed(2)})`}
+  const beat=on?Math.max(0,Math.sin(t/230)):.35+.35*Math.sin(t/900);$('glow').style.boxShadow=`0 0 ${(20+50*beat).toFixed(0)}px ${(4+10*beat).toFixed(0)}px rgba(242,193,78,${(.15+.45*beat).toFixed(2)})`}
 requestAnimationFrame(deckLoop);
 let shownSig='';
 function renderShow(){if($('show').hidden)return;const q=queue().filter(r=>r.id!==now.id);
