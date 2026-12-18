@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benvindo mai MSI TL Quiz</title>
+<meta name="claude:search" content="Kuis langsung gaya Kahoot bernuansa biru putih dengan logo, gambar pohon samar sebagai latar dan slide demo cara bermain: layar host menampilkan pertanyaan, hitung mundur dan papan skor, sementara peserta menjawab dari HP dengan tombol empat warna. Host mengatur soal, memulai kuis, membuka jawaban dan menampilkan pemenang. Game kuis multipemain untuk acara, kelas atau rapat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--bg2:#e6f5fc;--ink:#2b2d33;--mute:#6b6a6b;--gold:#009de0;--grey:#868485;--c0:#e21b3c;--c1:#1368ce;--c2:#d89e00;--c3:#26890c;--card:#eef7fc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0,var(--bg) 55%,var(--bg2));color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Fredoka,Inter,sans-serif;line-height:1.05;margin:0}
+button{font:600 16px Inter,sans-serif;border:0;border-radius:12px;padding:12px 20px;min-height:44px;cursor:pointer;background:var(--gold);color:#fff}
+button.ghost{background:var(--card);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #0a6ea0;outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;border-radius:10px;border:1px solid #c9d6de;background:#fff;color:var(--ink);padding:10px 12px;width:100%}
+.shape svg{width:100%;height:100%;fill:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rp-page{width:min(1200px,96vw);margin:0 auto;padding:10px 0 40px;text-align:left}
+.rp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.rp-top select{min-height:44px;border-radius:12px;padding:0 12px;font:inherit;background:#fff;color:inherit;border:1px solid rgba(0,60,110,.25)}
+.rp-top select option{color:#111}
+.rp-title{margin:14px 0 2px;font-size:clamp(22px,3vw,30px)}
+.rp-sum{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 4px;font-size:16px}
+.rp-h{margin:22px 0 8px;font-size:20px}
+.rp-wrap{overflow:auto;border-radius:12px;border:1px solid rgba(0,60,110,.15);background:rgba(255,255,255,.92);box-shadow:0 4px 16px rgba(0,60,110,.08)}
+table.rp{border-collapse:collapse;width:100%;font-size:15px;min-width:480px}
+table.rp th,table.rp td{padding:8px 10px;border-bottom:1px solid rgba(0,60,110,.1);text-align:center;white-space:nowrap}
+table.rp th{background:#e8f4fc;position:sticky;top:0}
+table.rp .l{text-align:left;white-space:normal}
+table.rp td.ok{color:#1b8a3a;font-weight:700}table.rp td.no{color:#c62828;font-weight:700}table.rp td.na{opacity:.5}
+.qs-page{width:min(1000px,96vw);margin:0 auto;padding:10px 0 40px;text-align:left}
+.qs-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qs-card{display:flex;align-items:center;gap:16px;padding:14px 16px;margin:10px 0;border-radius:16px;background:rgba(255,255,255,.94);border:1px solid rgba(0,60,110,.15);box-shadow:0 4px 14px rgba(0,60,110,.08);flex-wrap:wrap}
+.qs-no{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#fff;font-weight:800;flex:none}
+.qs-t{flex:1;min-width:200px}.qs-t b{display:block;font-size:20px}.qs-t span{font-size:14px;opacity:.75}
+
+/* lobby intro */
+.lobby.intro .logo.lg{animation:inDrop 1.6s cubic-bezier(.2,1.4,.4,1) both}
+.lobby.intro #lt .w{display:inline-block;animation:inWord 1.15s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d)}
+.lobby.intro .theme{animation:inSlide 1.3s cubic-bezier(.2,1.2,.4,1) both;animation-delay:var(--td,2s)}
+.lobby.intro .step{animation:inUp 1.1s ease both;animation-delay:calc(var(--td,2s) + .6s)}
+.lobby.intro .qrrow,.lobby.intro .url{animation:inZoom 1.4s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--td,2s) + 1s)}
+.lobby.intro>div:nth-child(2){animation:inRight 1.6s cubic-bezier(.2,1.1,.4,1) both;animation-delay:.4s}
+.lobby.intro .qrbox{animation:qrGlow 2.4s ease-in-out calc(var(--td,2s) + 2.4s) 3}
+.lobby .spark{position:absolute;font-style:normal;pointer-events:none;font-size:calc(26px*var(--ss));opacity:0;animation:spark 2.2s ease-out var(--sd) 1 both;text-shadow:0 0 12px rgba(242,183,5,.7)}
+.lobby.intro-done .spark{display:none}
+@keyframes inDrop{0%{opacity:0;transform:translateY(-120px) scale(.6) rotate(-12deg)}100%{opacity:1;transform:none}}
+@keyframes inWord{0%{opacity:0;transform:translateY(60px) scale(.3) rotate(-8deg)}100%{opacity:1;transform:none}}
+@keyframes inSlide{0%{opacity:0;transform:translateX(-80px);border-left-width:0}100%{opacity:1;transform:none}}
+@keyframes inUp{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:none}}
+@keyframes inZoom{0%{opacity:0;transform:scale(.2) rotate(-20deg)}100%{opacity:1;transform:none}}
+@keyframes inRight{0%{opacity:0;transform:translateX(120px)}100%{opacity:1;transform:none}}
+@keyframes qrGlow{50%{box-shadow:0 0 0 3px var(--gold),0 0 40px 8px rgba(242,183,5,.55);transform:scale(1.04)}}
+@keyframes spark{0%{opacity:0;transform:scale(0) rotate(0)}30%{opacity:1;transform:scale(1.3) rotate(90deg)}100%{opacity:0;transform:scale(.4) rotate(220deg) translateY(-30px)}}
+@media (prefers-reduced-motion:reduce){.lobby.intro *{animation:none!important}}
+
+/* dramatic podium: 3rd, then 2nd, then 1st */
+.board.drama .pod{opacity:0;animation:podUp 1s cubic-bezier(.2,1.4,.4,1) both}
+.board.drama .pod.p3{animation-delay:2.4s}.board.drama .pod.p2{animation-delay:5s}.board.drama .pod.p1{animation-delay:8.2s}
+.board.drama .pod.p1 .blk{animation:podGlow 1.6s ease-in-out 9.2s 3}
+.board.drama .rank,.board.drama .actions{opacity:0;animation:inUp .8s ease both;animation-delay:9.6s}
+@keyframes podUp{0%{opacity:0;transform:translateY(120px) scaleY(.3)}100%{opacity:1;transform:none}}
+@keyframes podGlow{50%{box-shadow:0 0 50px 12px rgba(242,183,5,.7);transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.board.drama *{animation:none!important;opacity:1!important}}
+
+#readyOv{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#e8f4fc 60%,#cfe7f7 100%);transition:opacity .6s,transform .6s}
+#readyOv.out{opacity:0;transform:scale(1.08)}
+#readyOv .rd-box{text-align:center;max-width:720px;padding:24px}
+#readyOv .rd-logo{height:110px;margin-bottom:10px}
+#readyOv h1{font:700 clamp(34px,5vw,56px) Fredoka,sans-serif;color:var(--gold);margin:6px 0}
+#readyOv p{font-size:20px;color:var(--ink);line-height:1.5}
+#readyOv button{margin-top:22px;min-height:72px;min-width:260px;font:800 30px Fredoka,sans-serif;border-radius:999px;animation:qrGlow 1.8s ease-in-out infinite}
+#readyOv .rd-sz{margin-top:16px;font-size:14px;color:var(--mute)}
+.vchk{display:flex;flex-direction:column;gap:8px;margin:16px auto;max-width:380px;text-align:left}
+.vchk span{padding:10px 14px;border-radius:12px;font-weight:600}
+.vchk .ok{background:#e6f6ea;color:#1b6b33}.vchk .no{background:#fdecea;color:#a3261d}
+.vbadge{display:inline-block;margin:6px 0 10px;padding:6px 14px;border-radius:999px;background:#e6f6ea;color:#1b6b33;font-weight:700;font-size:14px}
+#hostLogin{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#e8f4fc 60%,#cfe7f7 100%)}
+#hostLogin .hl-box{background:#fff;border-radius:20px;padding:28px;width:min(420px,92vw);text-align:center;box-shadow:0 20px 60px rgba(0,60,110,.2)}
+#hostLogin h2{color:var(--gold);margin:10px 0 4px}#hostLogin input{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2px solid #cfe2ef;margin-top:10px}
+#hostLogin .hl-row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}#hostLogin .hl-ghost{background:#e8f3fb;color:#0b6fa8}
+#hostLogin .hl-msg{min-height:20px;color:#b3261e;font-size:14px}
+label:has(#edFile),#edNoLogo{display:none!important}
+</style>
+</head>
+<body>
+<style>
+#app{min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1}
+body::before{content:"";position:fixed;inset:0;background:url(tree.png) no-repeat center bottom/auto min(94vh,150vw);opacity:.16;pointer-events:none;z-index:0}
+.bar{background:rgba(255,255,255,.85)}
+.display main button,.display main .actions,.display main [data-a]{display:none!important}
+.display .dnav{display:none}
+main ol li{margin:8px 0}
+.theme{margin:12px 0 4px;font:700 clamp(15px,1.6vw,20px)/1.3 Fredoka,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--grey);border-left:5px solid var(--gold);padding-left:12px;text-align:left}
+.center .theme,.board .theme{border:0;padding:0;text-align:center}
+.bar .themebar{font:600 13px Inter;color:var(--grey);text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:900px){.bar .themebar{display:none}}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 18px;flex-wrap:wrap}
+.bar .brand{font:700 20px Fredoka,sans-serif;color:var(--gold);display:flex;align-items:center;gap:12px}
+.logo{height:48px;max-width:180px;object-fit:contain}
+.logo.lg{height:120px;max-width:280px;margin-bottom:14px}
+.tree{display:block;height:auto}
+.bar{border-bottom:4px solid var(--gold)}
+.qrrow{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.qrrow .tree{width:min(230px,40vw)}
+.qrbox{box-shadow:0 0 0 3px var(--gold)}
+.bar .tools{display:flex;gap:8px;flex-wrap:wrap}
+.bar .tools button{padding:8px 14px;font-size:14px}
+main{flex:1;display:flex;flex-direction:column;padding:12px 18px 24px;max-width:1400px;width:100%;margin:0 auto}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.msg{font-size:18px;color:var(--mute);max-width:520px}
+</style>
+<div id="app">
+ <div class="bar"><span class="brand"><img id="logo" class="logo" alt="Logo" hidden><span id="brand">Benvindo mai MSI TL Quiz</span></span><span class="themebar">Honoring our journey · Celebrating our resilience · Inspiring our future</span><span class="tools" id="tools"></span></div>
+ <main id="main"><div class="center"><h2>Karrega hela kuis…</h2><p class="msg">Liga hela ba tabela pontu.</p></div></main>
+</div>
+
+<style>
+.lobby{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;flex:1;align-items:center}
+.lobby h1{font-size:clamp(40px,6vw,76px);color:var(--gold)}
+.lobby .step{font-size:20px;color:var(--mute);margin:14px 0}
+.qrbox{background:#fff;border-radius:18px;padding:14px;display:inline-block}
+.qrbox img,.qrbox canvas{display:block;width:min(260px,60vw)!important;height:auto!important}
+.url{display:block;margin-top:12px;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.count{font:700 56px Fredoka,sans-serif;color:var(--gold);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0 16px;max-height:24vh;overflow:auto}
+.chips li{background:var(--card);border-radius:999px;padding:8px 16px;font-weight:600;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:800px){.lobby{grid-template-columns:minmax(0,1fr)}}
+
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--mute);font-weight:600}
+.qtext{background:#fff;border:3px solid var(--gold);box-shadow:0 8px 24px rgba(0,157,224,.15);color:#1c1c1c;border-radius:18px;padding:22px 26px;font:600 clamp(24px,3.6vw,46px)/1.15 Fredoka,sans-serif;text-align:center;margin:14px 0}
+.qmid{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:6px 0 16px}
+.timer{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font:700 44px Fredoka,sans-serif;background:conic-gradient(var(--gold) var(--p,100%),#dbe9f1 0)}
+.timer span{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--bg)}
+.answered{text-align:center}.answered b{display:block;font:700 44px Fredoka,sans-serif}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;flex:1}
+.tile{color:#fff;display:flex;align-items:center;gap:14px;border-radius:14px;padding:16px 20px;font:600 clamp(18px,2.4vw,30px)/1.2 Fredoka,sans-serif;min-height:90px;position:relative;overflow:hidden;transition:opacity .3s}
+.tile .shape{width:40px;height:40px;flex:none}
+.tile.dim{opacity:.3}
+.tile .n{margin-left:auto;font-size:.9em}
+.tile .fill{position:absolute;inset:auto 0 0 0;height:6px;background:rgba(255,255,255,.7);transform-origin:left}
+.tile.ok::after{content:"✓";margin-left:10px;font-size:1.2em}
+.k0{background:var(--c0)}.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+.board h2{font-size:clamp(32px,4vw,54px);text-align:center;margin:8px 0 20px;color:var(--gold)}
+.rank{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 18px;margin:8px auto;max-width:900px;width:100%;font:600 22px Fredoka,sans-serif}
+.rank .pos{color:var(--gold)}
+.rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .up{font-size:14px;color:var(--gold);font-family:Inter}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:20px 0}
+.pod{width:min(30%,220px);text-align:center}
+.pod .nm{font:700 22px Fredoka,sans-serif;margin-bottom:8px;overflow-wrap:anywhere}
+.pod .blk{color:#fff;border-radius:14px 14px 0 0;display:flex;flex-direction:column;justify-content:flex-start;padding-top:14px;font:700 40px Fredoka,sans-serif}
+.pod .blk small{font:600 16px Inter;opacity:.85}
+.p1 .blk{height:220px;background:var(--gold)}.p2 .blk{height:160px;background:var(--grey)}.p3 .blk{height:120px;background:#5cc3ee}
+</style>
+
+<style>
+.ph{max-width:560px;width:100%;margin:0 auto}
+.ph form{display:flex;flex-direction:column;gap:12px;width:100%}
+.ph input{font-size:20px;text-align:center;padding:14px}
+.pbtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;flex:1;width:100%;min-height:60vh}
+.pbtn{border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font:600 18px/1.2 Fredoka,sans-serif;padding:12px}
+.pbtn .shape{width:56px;height:56px}
+.pbtn:active{transform:scale(.97)}
+.result{border-radius:20px;padding:30px 20px;width:100%;color:#fff}
+.result.good{background:var(--c3)}.result.bad{background:var(--c0)}.result.none{background:var(--grey)}
+.result h2{font-size:40px}
+.pts{display:inline-block;margin-top:12px;background:rgba(0,0,0,.2);border-radius:999px;padding:8px 18px;font:700 22px Fredoka,sans-serif}
+.small{font-size:14px;color:var(--mute)}
+.ptimer{font:700 22px Fredoka,sans-serif;color:var(--gold)}
+.err{background:#fff0f2;border:1px solid var(--c0);border-radius:12px;padding:12px 16px;color:#8a0f22}
+</style>
+
+<style>
+#ed{position:fixed;inset:0;background:rgba(244,250,253,.98);overflow:auto;padding:20px;display:none;z-index:9}
+#ed.open{display:block}
+#ed .wrap{max-width:900px;margin:0 auto}
+#ed h2{font-size:32px;color:var(--gold)}
+.qcard{background:var(--card);border-radius:14px;padding:14px;margin:12px 0;display:grid;gap:10px}
+.qcard .top{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.opt{display:flex;gap:8px;align-items:center;border-radius:10px;padding:6px 8px}
+.opt input[type=radio]{width:22px;height:22px;flex:none;accent-color:#fff}
+.opt input[type=text]{border:0;background:rgba(0,0,0,.25);color:#fff}
+.opt input::placeholder{color:rgba(255,255,255,.8)}
+.qcard{border:1px solid #d3e6f1}
+.qcard select{width:auto}
+.sticky{position:sticky;top:-20px;background:#f4fafd;padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;z-index:2}
+@media(max-width:600px){.opts,.tiles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="ed" role="dialog" aria-label="Prepara pergunta"><div class="wrap">
+ <div class="sticky"><h2>Prepara kuis</h2><div class="row"><button class="ghost" id="edAdd">+ Aumenta pergunta</button><button class="ghost" id="edCancel">Taka</button><button id="edSave">Rai</button></div></div>
+ <div class="row" style="margin:8px 0"><label style="flex:1">Títulu kuis (ezemplu: Sesaun 2 – Safeguarding)<input id="edTitle" maxlength="80"></label></div>
+ <div class="row" style="margin:8px 0"><img id="edLogo" class="logo" alt="Logo" hidden><label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:12px;background:var(--card);cursor:pointer">Troka logo (PNG/JPG/SVG)<input id="edFile" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden></label><button class="ghost" id="edNoLogo" hidden>Uza fali logo MSI</button><span class="small" id="edLogoMsg"></span></div>
+ <p class="small">Hili sírkulu iha resposta loos nia sorin. Ba pergunta loos/sala, prense opsaun rua de'it.</p>
+ <div id="edList"></div>
+ <p id="edMsg" class="small"></p>
+</div></div>
+
+<style>
+.demo{width:100%;max-width:640px;margin:0 auto}
+.dtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;background:var(--card);border:2px solid #d3e6f1;scroll-behavior:smooth}
+.dtrack::-webkit-scrollbar{display:none}
+.dslide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;padding:24px;text-align:left}
+.dslide .no{font:700 15px Inter;color:var(--mute)}
+.dslide h3{font-size:28px;color:var(--gold);margin:4px 0 8px}
+.dslide p{margin:0;color:var(--ink)}
+.phone{width:140px;height:250px;border:6px solid #2b2d33;border-radius:24px;background:#fff;padding:12px 9px;display:flex;flex-direction:column;gap:7px;justify-content:center;margin:0 auto;box-shadow:0 10px 24px rgba(0,0,0,.12);font:600 12px Inter;color:#2b2d33}
+.phone .in{border:2px solid #c9d6de;border-radius:8px;padding:7px;text-align:center}
+.phone .bt{background:var(--gold);color:#fff;border-radius:8px;padding:7px;text-align:center}
+.phone .g{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1}
+.phone .g span{border-radius:8px;padding:12px}
+.phone .g svg{width:100%;height:100%;fill:#fff}
+.phone .r{display:flex;justify-content:space-between;background:var(--card);border-radius:7px;padding:6px 7px}
+.phone .r b{color:var(--gold)}
+.phone .pd{display:flex;align-items:flex-end;gap:5px;height:120px}
+.phone .pd span{flex:1;border-radius:6px 6px 0 0;color:#fff;text-align:center;font:700 16px Fredoka;padding-top:4px}
+.dnav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}
+.dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:50%;background:#c9d6de}.dots i.on{background:var(--gold);width:26px;border-radius:6px}
+@media(max-width:560px){.dslide{grid-template-columns:minmax(0,1fr);text-align:center;padding:18px}}
+</style>
+<script src="qrcode.min.js"></script>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="sbshim.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SH=['<svg viewBox="0 0 24 24"><path d="M12 3 22 21H2z"/></svg>','<svg viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12z"/></svg>','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>','<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>'];
+const TREE=()=>'';
+const logoUrl=()=>config.logoId?'/_blob/'+encodeURIComponent(config.logoId):'logo.png';
+function showLogo(){const l=$('#logo'),u=logoUrl();if(u){l.src=u;l.hidden=false}else l.hidden=true;document.querySelectorAll('img.logo.lg').forEach(i=>{if(u){i.src=u;i.hidden=false}else i.hidden=true})}
+const QRI='<svg viewBox="0 0 21 21" style="width:100%;background:#fff"><path fill="#2b2d33" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 14h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM8 0h2v2H8zm3 1h2v3h-2zM8 4h2v2H8zm1 4h3v2H9zM0 8h2v2H0zm3 0h3v2H3zm11 0h2v3h-2zm3 0h4v2h-4zM8 11h2v3H8zm3 0h3v2h-3zm4 2h2v2h-2zm3-1h3v3h-3zM8 15h3v2H8zm4 1h2v5h-2zm3 2h3v3h-3zm4 0h2v2h-2zM9 19h2v2H9z"/></svg>';
+const DS=[
+ {h:'Scan kódigu QR',p:'Uza kámara HP atu scan kódigu QR iha ekran, ka loke link ne\'ebé host fahe.',ph:QRI+'<div class="in">claude.ai/…</div>'},
+ {h:'Hakerek naran',p:'Hakerek Ita-nia naran no klik Tama. Ita-nia naran sei mosu iha ekran boot.',ph:'<div style="text-align:center">Ita-nia naran</div><div class="in">Ana</div><div class="bt">Tama</div>'},
+ {h:'Hatán lalais',p:'Pergunta mosu iha ekran boot. Hili kór no forma ne\'ebé loos iha HP. Hatán lalais liu, pontu barak liu (to\'o 1000)!',ph:'<div class="g">'+[0,1,2,3].map(i=>'<span class="k'+i+'">'+SH[i]+'</span>').join('')+'</div>'},
+ {h:'Haree pontu',p:'Hafoin pergunta ida-idak, haree resposta loos no Ita-nia pozisaun iha tabela pontu.',ph:'<div class="r">1 Ana <b>1850</b></div><div class="r">2 Maria <b>1620</b></div><div class="r">3 Tomás <b>1400</b></div><div class="r">4 Rosa <b>980</b></div>'},
+ {h:'Manán-na\'in',p:'Iha rohan, na\'in tolu ho pontu barak liu sa\'e ba pódiu. Susesu!',ph:'<div class="pd"><span style="height:70%;background:var(--grey)">2</span><span style="height:100%;background:var(--gold)">1</span><span style="height:50%;background:#5cc3ee">3</span></div>'}
+];
+const DEMO=()=>'<div class="demo"><div class="dtrack" tabindex="0" aria-label="Demo oinsá atu halimar">'+DS.map((d,i)=>'<div class="dslide"><div class="phone">'+d.ph+'</div><div><div class="no">Pasu '+(i+1)+' husi '+DS.length+'</div><h3>'+d.h+'</h3><p>'+d.p+'</p></div></div>').join('')+'</div><div class="dnav"><button class="ghost" data-d="-1" aria-label="Anterior">‹</button><span class="dots">'+DS.map(()=>'<i></i>').join('')+'</span><button class="ghost" data-d="1" aria-label="Tuir mai">›</button></div></div>';
+let dTimer=null,dHold=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function dGo(step){const t=main.querySelector('.dtrack');if(!t)return;const n=DS.length,i=Math.round(t.scrollLeft/t.clientWidth);t.scrollTo({left:((i+step+n)%n)*t.clientWidth})}
+function dDots(){const t=main.querySelector('.dtrack');if(!t)return;const i=Math.round(t.scrollLeft/t.clientWidth);main.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i))}
+function initDemo(){
+  clearInterval(dTimer);const t=main.querySelector('.dtrack');if(!t)return;
+  dDots();t.addEventListener('scroll',dDots,{passive:true});
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();dGo(1)}if(e.key==='ArrowLeft'){e.preventDefault();dGo(-1)}});
+  const d=t.closest('.demo');d.addEventListener('pointerenter',()=>dHold=true);d.addEventListener('pointerleave',()=>dHold=false);
+  if(!reduce)dTimer=setInterval(()=>{if(!dHold&&document.contains(t))dGo(1)},5000);
+}
+let hold='';
+let display=location.hash==='#display';
+addEventListener('hashchange',()=>{display=location.hash==='#display';if(display){soundOn=true;ready=false;setTimeout(showReady,0)}else{ready=true;const o=document.getElementById('readyOv');if(o)o.remove()}fitDisplay();document.body.classList.toggle('display',display);if(display)mode='host';tools.dataset.k='';lastKey='';hold='';render()});
+/* ---------- sound (synthesized, no files): game-show music on host/display, lively effects everywhere ---------- */
+let AC=null,soundOn=(()=>{try{return display||localStorage.getItem('msiQuiz.snd')==='1'}catch(e){return display}})(),step=0,lastSig='',lastSec=-1,lastCount=-1,BUS=null,VERB=null,NOISE=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume().catch(()=>{});if(!BUS)buildBus();return AC}
+function buildBus(){const a=AC;const comp=a.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=10;comp.ratio.value=4;comp.attack.value=.004;comp.release.value=.2;
+  BUS=a.createGain();BUS.gain.value=.9;BUS.connect(comp);comp.connect(a.destination);
+  const len=a.sampleRate*1.6,ir=a.createBuffer(2,len,a.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+  VERB=a.createConvolver();VERB.buffer=ir;const vg=a.createGain();vg.gain.value=.22;VERB.connect(vg);vg.connect(comp);
+  NOISE=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const n=NOISE.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=Math.random()*2-1}
+const T0=w=>AC.currentTime+(w||0);
+function env(g,t,v,a,d){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+function out(node,wet){node.connect(BUS);if(wet)node.connect(VERB)}
+// basic voices
+function tone(f,d,type,v,when,wet){const a=AC;if(!a||!soundOn||!BUS)return;const t=T0(when),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);env(g,t,v||.15,.008,d);o.connect(g);out(g,wet);o.start(t);o.stop(t+d+.1)}
+function pluck(f,d,v,when){const a=AC;if(!a||!soundOn||!BUS)return;const t=T0(when),g=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.Q.value=4;lp.frequency.setValueAtTime(f*8,t);lp.frequency.exponentialRampToValueAtTime(f*1.5,t+d);
+  [-7,7].forEach(dt=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+d+.1)});env(g,t,v,.005,d);lp.connect(g);out(g,true)}
+function bass(f,d,v,when){const a=AC;if(!a||!soundOn||!BUS)return;const t=T0(when),o=a.createOscillator(),s=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();o.type='sawtooth';s.type='sine';o.frequency.value=f;s.frequency.value=f/2;
+  lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(180,t+d);o.connect(lp);s.connect(lp);env(g,t,v,.004,d);lp.connect(g);out(g);o.start(t);s.start(t);o.stop(t+d+.1);s.stop(t+d+.1)}
+function kick(v,when){const a=AC;if(!a||!soundOn||!BUS)return;const t=T0(when),o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.14);env(g,t,v,.002,.32);o.connect(g);out(g);o.start(t);o.stop(t+.4)}
+function noise(type,f,d,v,when,wet,q){const a=AC;if(!a||!soundOn||!BUS)return;const t=T0(when),s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=NOISE;fl.type=type;fl.frequency.value=f;fl.Q.value=q||.8;env(g,t,v,.002,d);s.connect(fl);fl.connect(g);out(g,wet);s.start(t,Math.random());s.stop(t+d+.1)}
+const hat=(v,w,open)=>noise('highpass',8000,open?.18:.04,v,w);
+const snare=(v,w)=>{noise('bandpass',1800,.16,v,w,true,.6);tone(190,.08,'triangle',v*.5,w)};
+const clap=(v,w)=>{[0,.012,.024].forEach(d=>noise('bandpass',1400,.06,v,w+d,true,1.2));noise('bandpass',1400,.2,v*.6,w+.03,true,1)};
+const crash=(v,w)=>noise('highpass',5000,1.6,v,w,true,.5);
+function riser(d,v,when){const a=AC;if(!a||!soundOn||!BUS)return;const t=T0(when),s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=NOISE;s.loop=true;fl.type='bandpass';fl.Q.value=3;fl.frequency.setValueAtTime(400,t);fl.frequency.exponentialRampToValueAtTime(7000,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.9);g.gain.linearRampToValueAtTime(0,t+d);s.connect(fl);fl.connect(g);out(g,true);s.start(t);s.stop(t+d+.05)}
+const chord=(fs,d,v,w)=>fs.forEach(f=>pluck(f,d,v,w));
+const N=n=>440*Math.pow(2,(n-69)/12);// midi to Hz
+const SND={
+ tick:()=>{tone(1760,.08,'square',.09);tone(880,.12,'triangle',.12);kick(.35)},
+ go:()=>{riser(.45,.25,0);crash(.35,.45);kick(.8,.45);chord([N(60),N(64),N(67),N(72)],.5,.12,.45);tone(N(84),.35,'square',.05,.45)},
+ reveal:()=>{for(let i=0;i<10;i++)snare(.12+i*.025,i*.045);crash(.5,.48);kick(.9,.48);chord([N(62),N(66),N(69),N(74)],.9,.13,.48);[74,78,81,86].forEach((m,i)=>tone(N(m),.4,'triangle',.12,.5+i*.07,true))},
+ ok:()=>{[72,76,79,84,88].forEach((m,i)=>tone(N(m),.3,'triangle',.18,i*.06,true));noise('highpass',9000,.5,.12,.3,true);clap(.3,.05)},
+ bad:()=>{const a=AC;if(!a||!soundOn||!BUS)return;const t=T0(),o=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(311,t);o.frequency.linearRampToValueAtTime(233,t+.25);o.frequency.setValueAtTime(220,t+.32);o.frequency.linearRampToValueAtTime(147,t+.8);lp.type='lowpass';lp.frequency.value=1200;env(g,t,.14,.01,.85);o.connect(lp);lp.connect(g);out(g);o.start(t);o.stop(t+1)},
+ tap:()=>{tone(1318,.05,'sine',.16);tone(659,.07,'triangle',.1)},
+ join:()=>{const a=AC;if(!a||!soundOn||!BUS)return;const t=T0(),o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(400,t);o.frequency.exponentialRampToValueAtTime(1200,t+.08);env(g,t,.18,.003,.12);o.connect(g);out(g);o.start(t);o.stop(t+.2);[1568,2093].forEach((f,i)=>tone(f,.25,'triangle',.08,.08+i*.07,true))},
+ win:()=>{crash(.6,0);kick(1,0);const fan=[[67,0],[67,.16],[67,.32],[72,.5],[76,.95],[74,1.2],[76,1.4],[79,1.62]];fan.forEach(([m,w],i)=>{pluck(N(m),i===7?1.4:.3,.16,w);tone(N(m+12),i===7?1.2:.2,'square',.04,w)});
+   chord([N(48),N(55),N(60),N(64)],1.8,.1,1.62);crash(.5,1.62);kick(1,1.62);for(let i=0;i<14;i++)clap(.12+Math.random()*.12,1.7+Math.random()*1.6);for(let i=0;i<6;i++)tone(N(84+[0,4,7,12,7,4][i]),.25,'triangle',.08,1.8+i*.1,true)}
+};
+// background music (host / display only): a bright 4-chord groove in the lobby, a driving tense loop during questions that speeds up in the last seconds
+const LOBBY={bpm:118,ch:[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],bs:[48,43,45,41],mel:[76,79,81,79,76,74,72,74, 74,76,79,76,74,71,67,71, 72,76,81,76,72,71,69,72, 69,72,77,76,74,72,74,76]};
+const QZ={bpm:138,bs:[45,45,57,45,48,45,52,50],ar:[69,72,76,72,69,72,77,72]};
+let nextT=0,beat=0,curPh='';
+function music(){
+  if(!soundOn||!state||mode==='player'||!AC||!BUS){nextT=0;return}
+  const ph=state.phase;if(ph!==curPh){curPh=ph;beat=0;nextT=0}
+  const isQ=ph==='question',isL=ph==='lobby'||ph==='board';if(!isQ&&!isL){nextT=0;return}
+  const left=isQ?state.time-(Date.now()-state.startedAt)/1000:99,hot=isQ&&left<6;
+  const spb=60/((isQ?QZ.bpm:LOBBY.bpm)*(hot?1.15:1))/2;// eighth notes
+  if(!nextT||nextT<AC.currentTime)nextT=AC.currentTime+.05;
+  while(nextT<AC.currentTime+.15){const w=nextT-AC.currentTime,b=beat,bar=Math.floor(b/8)%4,i=b%8,soft=ph==='board'?.6:1;
+    if(isL){
+      if(i%4===0)kick(.55*soft,w);if(i===2||i===6)clap(.16*soft,w);hat(i%2?.05:.08,w,i===7);
+      if(i===0)chord(LOBBY.ch[bar].map(N),spb*7,.045*soft,w);
+      bass(N(LOBBY.bs[bar]),spb*.9,.11*soft,w);if(i===3||i===7)bass(N(LOBBY.bs[bar]+12),spb*.6,.07*soft,w);
+      pluck(N(LOBBY.mel[(bar*8+i)%32]),spb*.9,.06*soft,w);
+    }else{
+      kick(hot?.75:.6,w);if(i%2)snare(hot?.14:.08,w);hat(.06,w);hat(.04,w+spb/2);
+      bass(N(QZ.bs[i]),spb*.8,.12,w);pluck(N(QZ.ar[i]+(hot?2:0)),spb*.7,.04,w);
+      if(i===0&&b%32===0)crash(.12,w);if(hot&&i%2===0)tone(N(93),.05,'square',.03,w+spb/2);
+    }
+    nextT+=spb;beat++}
+}
+setInterval(music,30);
+function soundEvents(){
+  if(!state)return;
+  const sig=state.session+'|'+state.phase+'|'+state.qi;
+  if(sig!==lastSig){
+    const first=lastSig==='';lastSig=sig;lastSec=-1;
+    if(!first&&soundOn){
+      if(mode!=='player'){if(state.phase==='question'){SND.go();sayKey(state.qi+1>=state.total?'last':'q',state.qi+1)}if(state.phase==='reveal'){SND.reveal();sayKey('up');setTimeout(()=>sayKey('ans'),1600)}if(state.phase==='end')podiumShow()}
+      else if(state.phase==='reveal'){const m=players[me],a=m&&m.answers&&m.answers[state.qi];if(a)(a.c===state.correct?SND.ok:SND.bad)()}
+      else if(state.phase==='end')SND.win();
+    }
+  }
+  if(mode!=='player'&&state.phase==='lobby'){const n=sesPlayers().length;if(lastCount>=0&&n>lastCount)SND.join();lastCount=n}else lastCount=-1;
+}
+
+const main=$('#main'),tools=$('#tools');
+let verified=false,db=null,user=null,me=null,isHost=false,mode='player',dl=null,reports={},repSaved={},quizzes=null,editId='';
+let state=null,scores=null,config={},players={},questions=[],qLoaded=false;
+let lastKey='',seen={},busy=false,pending=null,errMsg='';
+
+const sesPlayers=()=>state?Object.entries(players).filter(([,p])=>p&&p.session===state.session):[];
+const nameOf=id=>(players[id]&&players[id].name)||'Partisipante';
+function ranking(){
+  const t=(scores&&state&&scores.session===state.session&&scores.totals)||{};
+  return sesPlayers().map(([id])=>({id,n:t[id]||0})).sort((a,b)=>b.n-a.n);
+}
+function setMain(key,html){if(key!==lastKey){lastKey=key;main.innerHTML=html;showLogo();initDemo();if(display)fitSoon();return true}return false}
+const LOGO='<img class="logo lg" alt="Logo" hidden>';
+const THEME='<p class="theme">Honoring our journey,<br>celebrating our resilience<br>and inspiring our future</p>';
+
+/* ---------- boot ---------- */
+const failT=setTimeout(()=>{if(!state&&lastKey==='')setMain('fail','<div class="center"><h2>Seidauk liga</h2><p class="msg">Dadus kuis seidauk bele karrega. Asegura katak Ita tama ona iha claude.ai no internet estável, depois loke fali pájina ne\'e.</p></div>')},10000);
+(async()=>{
+  if(!window.claude||!claude.use){return}
+  db=await claude.use('db');user=await claude.use('user');try{dl=await claude.use('downloads')}catch(e){dl=null}
+  // check the account before letting someone join: not signed in / signed in outside the organization / no permission to answer
+  if(!db||!user){clearTimeout(failT);
+    const outside=!!db&&!user;
+    setMain('nodb',`<div class="center"><div style="font-size:56px">${outside?'🚫':'🔑'}</div><h2>${outside?'Konta la iha asesu':'Tama uluk lai'}</h2>
+      <p class="msg">${outside?'Ita tama ona iha claude.ai, maibé konta ne\'e <b>la\'os husi organizasaun MSI Timor-Leste</b> iha Claude. Tama fali ho konta servisu MSITL nian, ka husu ba host.':'Atu partisipa, klik <b>Masuk / Sign in</b> iha okos ekran no tama ho konta claude.ai MSITL nian. Depois klik <b>Koko fali</b>.'}</p>
+      <div class="vchk"><span class="${db?'ok':'no'}">${db?'✓':'✗'} Tama ona iha claude.ai</span><span class="${db&&user?'ok':'no'}">${db&&user?'✓':'✗'} Konta husi organizasaun MSITL</span></div>
+      <button data-a="reload">Koko fali</button></div>`);return}
+  try{const w=await user.can('data.write');if(w===false&&!(await user.canEdit())){clearTimeout(failT);setMain('nowrite','<div class="center"><div style="font-size:56px">🔒</div><h2>Konta seidauk iha permisaun</h2><p class="msg">Ita-nia konta husi organizasaun loos, maibé seidauk iha permisaun atu hatán. Husu ba host atu fó asesu <b>Contributor</b>.</p><div class="vchk"><span class="ok">✓ Tama ona iha claude.ai</span><span class="ok">✓ Konta husi organizasaun MSITL</span><span class="no">✗ Permisaun atu hatán</span></div><button data-a="reload">Koko fali</button></div>');return}}catch(e){}
+  verified=true;
+  me=await user.id();
+  try{isHost=!!(await user.canEdit())}catch(e){isHost=false}
+  mode=(isHost||display)?'host':'player';document.body.classList.toggle('display',display);
+  const onErr=e=>{errMsg='La konsege lee dadus: '+(e&&e.message||e);render()};
+  db.doc('game/state').onSnapshot(s=>{clearTimeout(failT);state=s.exists?s.data():null;render()},onErr);
+  db.doc('game/scores').onSnapshot(s=>{scores=s.exists?s.data():null;render(true)},onErr);
+  db.doc('game/config').onSnapshot(s=>{config=s.exists?s.data():{};$('#brand').textContent=config.title||'Benvindo mai MSI TL Quiz';showLogo();render(true)},onErr);
+  db.collection('players').onSnapshot(qs=>{const o={};qs.docs.forEach(d=>o[d.id]=d.data());players=o;render(true)},onErr);
+  if(isHost)db.collection('host').onSnapshot(qs=>{const o={};qs.docs.forEach(d=>{if(d.id.startsWith('r_'))o[d.id]=d.data()});reports=o;if(hold==='report')drawReport()},()=>{});
+  if(isHost)db.doc('host/quizzes').onSnapshot(s=>{quizzes=s.exists?(s.data().items||[]):[];migrateQuizzes();if(hold==='sets')drawSets()},()=>{});
+  if(isHost)db.doc('host/questions').onSnapshot(s=>{questions=s.exists?(s.data().list||[]):[];qLoaded=true;migrateQuizzes();render(true)},onErr);
+  setInterval(tick,200);
+})();
+
+/* ---------- toolbar ---------- */
+function renderTools(){
+  const k=mode+display+isHost+soundOn+voiceLang;if(tools.dataset.k===k)return;tools.dataset.k=k;
+  const snd='<button class="ghost" id="tSnd" aria-pressed="'+soundOn+'">'+(soundOn?'Son: On':'Son: Off')+'</button>';
+  const vb='<button class="ghost" id="tVoice" title="Lian aprezentadór">🎙 '+VLAB[voiceLang]+'</button>';
+  if(display){tools.innerHTML=snd+vb+'<button class="ghost" id="tFull">Ekran tomak</button>';return}
+  if(!isHost){tools.innerHTML=snd;return}
+  tools.innerHTML=snd+(mode==='host'?vb:'')+(mode==='host'
+   ?'<button class="ghost" id="tDisp">Extend display</button>'+'<button class="ghost" id="tDemo">Demo</button><button class="ghost" id="tFull">Ekran tomak</button><button class="ghost" id="tEdit">📚 Lista kuis</button><button class="ghost" id="tPlay">Koko hanesan partisipante</button><button class="ghost" id="tNew">Sesaun foun</button><button class="ghost" id="tRep">📊 Report</button><button class="ghost" id="tOut">🚪 Sai host</button>'
+   :'<button class="ghost" id="tHost">Fila ba ekran host</button>');
+}
+tools.addEventListener('click',e=>{
+  const id=e.target.id;
+  if(id==='tFull'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(x){}}
+  if(id==='tEdit')showSets();
+  if(id==='tSnd'){soundOn=!soundOn;try{localStorage.setItem('msiQuiz.snd',soundOn?'1':'0')}catch(x){}if(soundOn){ac();SND.tap()}tools.dataset.k='';renderTools();sndHint()}
+  if(id==='tDisp')showDisplayHelp();
+  if(id==='tVoice'){const o=['tet','en','id','off'];voiceLang=o[(o.indexOf(voiceLang)+1)%4];try{localStorage.setItem('msiQuiz.voice',voiceLang)}catch(x){}tools.dataset.k='';renderTools();if(voiceLang!=='off'){soundOn=true;ac();sayKey('test')}}
+  if(id==='tPlay'){hold='';mode='player';lastKey='';render()}
+  if(id==='tHost'){hold='';mode='host';lastKey='';render()}
+  if(id==='tNew')confirmNew();
+  if(id==='tRep')showReport();
+  if(id==='tOut')window.quizHostLogout&&quizHostLogout();
+  if(id==='tDemo'){hold='demo';setMain('h-demo','<div class="center"><h1 class="big" style="font-size:40px;color:var(--gold)">Oinsá atu halimar</h1>'+DEMO()+'<button data-a="cancel">Fila</button></div>')}
+});
+function showDisplayHelp(){
+  hold='disp';const u=(location.origin+location.pathname)+'#display';
+  setMain('h-disp',`<div class="center"><h1 class="big" style="font-size:40px;color:var(--gold)">Extend display</h1>
+  <ol class="msg" style="text-align:left;max-width:640px;font-size:18px">
+  <li>Konekta laptop ba projector. Iha Windows, hanehan <b>Windows + P</b> no hili <b>Extend</b>.</li>
+  <li>Loke link display iha tab ka janela foun, book janela ne'e ba ekran projector, depois klik <b>Ekran tomak</b>.</li>
+  <li>Iha janela display, klik <b>Son: On</b> atu rona múzika no son.</li>
+  <li>Janela ida-ne'e iha laptop sai painel kontrolu: Hahú kuis, Tabela pontu, Pergunta tuir mai.</li></ol>
+  <p class="small">Link display</p><code class="url" id="dlink"></code>
+  <div class="row" style="justify-content:center"><a id="dopen" target="_blank" rel="noopener"><button tabindex="-1">Loke display</button></a><button class="ghost" id="dcopy">Kopia link</button><button class="ghost" data-a="cancel">Fila</button></div>
+  <p class="small" id="dmsg"></p></div>`);
+  $('#dlink').textContent=u;$('#dopen').href=u;
+  $('#dcopy').onclick=()=>{navigator.clipboard.writeText(u).then(()=>$('#dmsg').textContent='Link kopia ona.',()=>$('#dmsg').textContent='Kopia la konsege. Seleciona link iha leten no kopia manuál.')};
+}
+function confirmNew(){
+  hold='confirm';
+  setMain('confirm','<div class="center"><h2>Hahú sesaun foun?</h2><p class="msg">Pontu no lista partisipante sesaun agora sei hamoos. Partisipante tenke hakerek naran fali.</p><div class="row"><button class="ghost" data-a="cancel">Kansela</button><button data-a="newSession">Sin, sesaun foun</button></div></div>');
+}
+
+/* ---------- render ---------- */
+function render(soft){
+  renderTools();
+  if(hold)return;
+  if(errMsg){setMain('err'+errMsg,'<div class="center"><div class="err">'+esc(errMsg)+'</div><button data-a="clearErr">Koko fali</button></div>');return}
+  mode==='host'?renderHost():renderPlayer();
+  if(isHost&&state&&state.phase==='end'&&!repSaved[state.session])saveReport();
+  soundEvents();
+}
+
+function renderHost(){
+  const ph=state&&state.phase;
+  if(!state){
+    setMain('h-none','<section class="lobby"><div>'+LOGO+'<h1 class="big" style="font-size:clamp(40px,5vw,64px);color:var(--gold)">Benvindo mai MSI TL Quiz</h1>'+THEME+'<p class="msg" style="text-align:left;margin:16px 0">Prepara pergunta, depois loke lobi atu partisipante bele tama husi HP.</p><div class="row"><button class="ghost" data-a="edit">📚 Lista kuis</button><button data-a="newSession">Loke lobi</button></div></div><div>'+DEMO()+'</div></section>');return;
+  }
+  if(ph==='lobby'){
+    if(setMain('h-lobby-'+state.session,`<section class="lobby">
+      <div>${LOGO}<h1 id="lt"></h1>${THEME}<p class="step">1. Scan QR ka loke link iha HP<br>2. Hakerek naran, depois hein kuis hahú</p>
+      <div class="qrrow"><div class="qrbox" id="qr"></div></div><span class="url" id="url"></span></div>
+      <div>${DEMO()}<div class="row" style="align-items:baseline;gap:12px;margin-top:18px"><div class="count" id="pc">0</div><div class="msg" style="text-align:left">partisipante tama ona</div></div>
+      <ul class="chips" id="plist"></ul>
+      <div class="row"><button data-a="start" id="startBtn">Hahú kuis</button><button class="ghost" data-a="edit">📚 Lista kuis</button></div>
+      <p class="small" id="lnote"></p></div></section>`)){drawQR();introLobby()}
+    {const lt=$('#lt'),t=qTitle();if(lt.dataset.t!==t){lt.dataset.t=t;lt.innerHTML=t.split(/\s+/).map((w,i)=>`<span class="w" style="--d:${(.75+i*.24).toFixed(2)}s">${esc(w)}</span>`).join(' ');
+      const n=t.split(/\s+/).length,sec=$('.lobby');if(sec)sec.style.setProperty('--td',(1.1+n*.24).toFixed(2)+'s')}}
+    const ps=sesPlayers();$('#pc').textContent=ps.length;
+    const ul=$('#plist');const have=new Set([...ul.children].map(li=>li.dataset.id));
+    ps.forEach(([id,p])=>{if(!have.has(id)){const li=document.createElement('li');li.dataset.id=id;li.textContent=p.name||'Partisipante';ul.appendChild(li)}});
+    [...ul.children].forEach(li=>{if(!ps.find(([id])=>id===li.dataset.id))li.remove()});
+    $('#startBtn').disabled=!questions.length;
+    $('#startBtn').textContent=questions.length?`Hahú kuis (${questions.length} pergunta)`:'Seidauk iha pergunta';
+    $('#lnote').textContent='';
+    return;
+  }
+  if(ph==='question'){
+    setMain('h-q-'+state.session+state.qi,`<div class="qhead"><span>Pergunta ${state.qi+1} husi ${state.total}</span><span>${esc(qTitle())}</span></div>
+      <div class="qtext">${esc(state.text)}</div>
+      <div class="qmid"><div class="timer" id="tmw"><span id="tm">${state.time}</span></div><div class="answered"><b id="ac">0</b>resposta</div></div>
+      <div class="tiles">${state.options.map((o,i)=>o?`<div class="tile k${i}"><span class="shape">${SH[i]}</span><span>${esc(o)}</span></div>`:'').join('')}</div>
+      <div class="actions"><button class="ghost" data-a="reveal">Remata agora</button></div>`);
+    $('#ac').textContent=answeredCount();
+    return;
+  }
+  if(ph==='reveal'){
+    const cnt=state.counts||[0,0,0,0],mx=Math.max(1,...cnt);
+    setMain('h-r-'+state.session+state.qi,`<div class="qhead"><span>Pergunta ${state.qi+1} husi ${state.total}</span></div>
+      <div class="qtext">${esc(state.text)}</div>
+      <div class="tiles">${state.options.map((o,i)=>o?`<div class="tile k${i} ${i===state.correct?'ok':'dim'}"><span class="shape">${SH[i]}</span><span>${esc(o)}</span><span class="n">${cnt[i]||0}</span><span class="fill" style="transform:scaleX(${(cnt[i]||0)/mx})"></span></div>`:'').join('')}</div>
+      <div class="actions"><button data-a="board">Tabela pontu</button></div>`);
+    return;
+  }
+  if(ph==='board'){
+    const r=ranking().slice(0,5),last=(scores&&scores.last)||{};
+    const lastQ=state.qi+1>=state.total;
+    setMain('h-b-'+state.session+state.qi+'-'+r.map(x=>x.id+x.n).join(),`<section class="board"><h2>Tabela pontu</h2>
+      ${r.length?r.map((x,i)=>`<div class="rank"><span class="pos">${i+1}</span><span class="nm">${esc(nameOf(x.id))}</span><span>${x.n}${last[x.id]&&last[x.id].p?` <span class="up">+${last[x.id].p}</span>`:''}</span></div>`).join(''):'<p class="msg" style="text-align:center;margin:auto">Seidauk iha partisipante.</p>'}
+      <div class="actions"><button data-a="${lastQ?'end':'next'}">${lastQ?'Haree manán-na\'in':'Pergunta tuir mai'}</button></div></section>`);
+    return;
+  }
+  if(ph==='end'){
+    const r=ranking();const pod=[1,0,2].map(i=>r[i]?`<div class="pod p${i+1}"><div class="nm">${esc(nameOf(r[i].id))}</div><div class="blk">${i+1}<small>${r[i].n} pontu</small></div></div>`:'').join('');
+    setMain('h-e-'+state.session+r.map(x=>x.id+x.n).join(),`<section class="board drama">${TREE("110px;margin:0 auto")}${THEME}<h2>Parabéns ba manán-na'in sira!</h2><div class="podium">${pod}</div>
+      ${r.slice(3,10).map((x,i)=>`<div class="rank"><span class="pos">${i+4}</span><span class="nm">${esc(nameOf(x.id))}</span><span>${x.n}</span></div>`).join('')}
+      <div class="actions"><button data-a="newSession">Halimar fali (sesaun foun)</button></div></section>`);
+  }
+}
+function drawQR(){
+  const box=$('#qr'),u=$('#url');if(!box)return;
+  const url=location.origin+location.pathname;u.textContent=url||'';
+  box.innerHTML='';
+  if(url&&window.QRCode){try{new QRCode(box,{text:url,width:520,height:520,correctLevel:QRCode.CorrectLevel.M})}catch(e){box.style.display='none'}}
+  else box.style.display='none';
+}
+function answeredCount(){return sesPlayers().filter(([,p])=>p.answers&&p.answers[state.qi]).length}
+
+/* ---------- player ---------- */
+function renderPlayer(){
+  const mine=players[me];
+  if(!state){setMain('p-none','<div class="center ph">'+LOGO+TREE('140px')+'<h2>Hein host</h2><p class="msg">Kuis seidauk loke. Husik pájina ne\'e nakloke.</p><h3>Oinsá atu halimar</h3>'+DEMO()+'</div>');return}
+  const joined=mine&&mine.session===state.session;
+  if(!joined&&pending!==state.session){
+    if(setMain('p-join-'+state.session,`<div class="center ph">${LOGO}${TREE("150px")}<h1 class="big" style="font-size:40px;color:var(--gold)" id="jt"></h1>${THEME}
+      <form id="joinF"><label for="nm" class="msg">Ita-nia naran</label><input id="nm" maxlength="24" autocomplete="nickname" required placeholder="Ezemplu: Ana"><button type="submit">Tama</button><p class="small" id="jmsg"></p></form></div>`)){
+      let prev='';try{prev=localStorage.getItem('kuisName')||''}catch(e){}
+      $('#nm').value=(mine&&mine.name)||prev;
+    }
+    $('#jt').textContent=qTitle();
+    return;
+  }
+  if(!joined){setMain('p-joining','<div class="center ph"><h2>Tama hela…</h2></div>');return}
+  const name=esc(mine.name),ph=state.phase,qi=state.qi;
+  if(ph==='lobby'){setMain('p-lobby-'+state.session,`<div class="center ph">${TREE("150px")}<h2>Ita tama ona!</h2><p class="msg">Buka Ita-nia naran <b>${name}</b> iha ekran. Kuis sei hahú lalais.</p><h3>Oinsá atu halimar</h3>${DEMO()}</div>`);return}
+  if(ph==='question'){
+    const sk=state.session+':'+qi;if(!seen[sk])seen[sk]=Date.now();
+    const my=mine.answers&&mine.answers[qi];
+    const left=state.time-(Date.now()-seen[sk])/1000;
+    if(my||busy===sk){setMain('p-qa-'+sk,'<div class="center ph"><h2>Resposta haruka ona</h2><p class="msg">Hein ema seluk hatán…</p></div>');return}
+    if(left<=0){setMain('p-qx-'+sk,'<div class="center ph"><h2>Tempu remata</h2><p class="msg">Hein pergunta tuir mai.</p></div>');return}
+    setMain('p-q-'+sk,`<div class="qhead ph"><span>Pergunta ${qi+1}/${state.total}</span><span class="ptimer" id="ptm"></span></div>
+      <p class="ph" style="font-weight:600;margin:8px auto">${esc(state.text)}</p>
+      <div class="pbtns">${state.options.map((o,i)=>o?`<button class="pbtn k${i}" data-ans="${i}"><span class="shape">${SH[i]}</span><span>${esc(o)}</span></button>`:'').join('')}</div>`);
+    return;
+  }
+  const r=ranking(),pos=r.findIndex(x=>x.id===me)+1,tot=(r.find(x=>x.id===me)||{}).n||0;
+  if(ph==='reveal'||ph==='board'){
+    const my=mine.answers&&mine.answers[qi],last=(scores&&scores.last&&scores.last[me])||null;
+    const ok=my&&my.c===state.correct;
+    const cls=!my?'none':ok?'good':'bad',title=!my?'La hatán':ok?'Loos!':'Sala';
+    setMain('p-r-'+state.session+qi+cls+tot+pos,`<div class="center ph"><div class="result ${cls}"><h2>${title}</h2>
+      ${ok&&last?`<span class="pts">+${last.p} pontu</span>`:''}
+      ${!ok&&state.options[state.correct]?`<p>Resposta loos: <b>${esc(state.options[state.correct])}</b></p>`:''}
+      </div><p class="msg">Totál <b>${tot}</b> pontu${pos?` · pozisaun ${pos} husi ${r.length}`:''}</p></div>`);
+    return;
+  }
+  if(ph==='end'){setMain('p-e-'+state.session+tot+pos,`<div class="center ph">${TREE("120px")}<h2 style="color:var(--gold)">Kuis remata ona!</h2>${THEME}<div class="result none"><div class="big" style="font-size:72px">#${pos||'-'}</div><p>${tot} pontu</p></div><p class="msg">Obrigadu tanba partisipa, ${name}!</p></div>`)}
+}
+
+main.addEventListener('submit',async e=>{
+  if(e.target.id!=='joinF')return;e.preventDefault();
+  const n=$('#nm').value.trim().slice(0,24);if(!n)return;
+  try{localStorage.setItem('kuisName',n)}catch(x){}
+  soundOn=true;ac();SND.join();tools.dataset.k='';
+  pending=state.session;render();
+  try{await db.doc('players/'+me).set({name:n,session:state.session,answers:{}})}
+  catch(x){pending=null;lastKey='';render();const m=$('#jmsg');if(m)m.textContent='Seidauk bele tama: Ita-nia konta presiza asesu "Contributor" ba pájina ne\'e. Husu host atu konvida Ita.'}
+});
+
+main.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-ans]');
+  if(b&&state&&state.phase==='question'){
+    const qi=state.qi,sk=state.session+':'+qi,mine=players[me];if(busy)return;
+    if(soundOn){ac();SND.tap()}
+    busy=sk;render();
+    const ms=Math.max(0,Date.now()-(seen[sk]||Date.now()));
+    const answers=Object.assign({},mine.answers||{},{[qi]:{c:+b.dataset.ans,ms}});
+    try{await db.doc('players/'+me).set({name:mine.name,session:mine.session,answers})}
+    catch(x){errMsg='Resposta la to\'o. Haree koneksaun no koko fali.'}
+    busy=false;render();return;
+  }
+  const a=e.target.closest('[data-a]');if(!a)return;
+  const act=a.dataset.a;
+  if(act==='clearErr'){errMsg='';lastKey='';render()}
+  if(act==='reload')location.reload();
+  if(act==='cancel'){hold='';lastKey='';render()}
+  if(act==='repDl')downloadReport();
+  if(act==='edit')showSets();
+  if(act==='qNew')openEditor('');
+  if(act==='qEdit')openEditor(a.dataset.id);
+  if(act==='qGo')startQuiz(a.dataset.id);
+  if(act==='qDel')delQuiz(a.dataset.id,a);
+  if(act==='newSession')showSets();
+  if(act==='titleGo')startWithTitle();
+  if(act==='start')goQuestion(0);
+  if(act==='reveal')reveal();
+  if(act==='board')setState({phase:'board'});
+  if(act==='next')goQuestion(state.qi+1);
+  if(act==='end')setState({phase:'end'});
+});
+
+/* ---------- host actions ---------- */
+async function write(p,v){try{await db.doc(p).set(v)}catch(x){errMsg='La konsege rai: '+(x&&x.message||x);render()}}
+async function setState(patch){const s=Object.assign({},state,patch);delete s.correctHidden;await write('game/state',s)}
+const qTitle=()=>(state&&state.title)||config.title||'Benvindo mai MSI TL Quiz';
+let lastTitle='';try{lastTitle=localStorage.getItem('msiQuiz.lastTitle')||''}catch(e){}
+// every quiz (session) gets its own title: asked before the lobby opens, shown on lobby, questions, phones and in the report
+function askTitle(){
+  hold='title';lastKey='';
+  setMain('h-title',`<div class="center"><h2>Títulu kuis ida-ne'e</h2><p class="msg">Ezemplu: "Kuis Natál – Ronda 1" ka "Kuis Istória MSI". Títulu sei mosu iha lobi, HP partisipante no report.</p>
+  <input id="qtIn" type="text" maxlength="80" style="width:min(560px,90vw);min-height:52px;font-size:22px;padding:0 16px;border-radius:14px;border:2px solid rgba(0,120,200,.35);margin:10px 0 18px" value="${esc(lastTitle||config.title||'')}" placeholder="Hakerek títulu kuis">
+  <div class="row"><button class="ghost" data-a="cancel">Kansela</button><button data-a="titleGo">Loke lobi</button></div></div>`);
+  const i=$('#qtIn');if(i){i.focus();i.select();i.addEventListener('keydown',e=>{if(e.key==='Enter')startWithTitle()})}
+}
+function startWithTitle(){const i=$('#qtIn');const t=(i&&i.value||'').trim()||config.title||'MSI TL Quiz';lastTitle=t;try{localStorage.setItem('msiQuiz.lastTitle',t)}catch(e){}newSession(t)}
+async function newSession(title){
+  hold='';
+  const session=Date.now().toString(36);lastKey='';
+  await write('game/scores',{session,totals:{},last:{},done:[]});
+  await write('game/state',Object.assign({session,phase:'lobby'},title?{title}:{}));
+}
+async function goQuestion(i){
+  const q=questions[i];if(!q)return;
+  const options=[0,1,2,3].map(k=>(q.o&&q.o[k]||'').trim());
+  await write('game/state',{session:state.session,title:state.title||'',phase:'question',qi:i,total:questions.length,text:q.q,options,time:q.t||20,startedAt:Date.now()});
+}
+let revealing=false;
+async function reveal(){
+  if(revealing||!state||state.phase!=='question')return;revealing=true;
+  const qi=state.qi,q=questions[qi]||{},correct=+q.c||0,T=(state.time||20)*1000;
+  const sc=(scores&&scores.session===state.session)?JSON.parse(JSON.stringify(scores)):{session:state.session,totals:{},last:{},done:[]};
+  const counts=[0,0,0,0];sc.last={};
+  if(!(sc.done||[]).includes(qi)){
+    sesPlayers().forEach(([id,p])=>{
+      const a=p.answers&&p.answers[qi];
+      if(!a){sc.last[id]={p:0,ok:false};return}
+      counts[a.c]=(counts[a.c]||0)+1;
+      const ok=a.c===correct,pts=ok?Math.round(1000*(1-Math.min(a.ms/T,1)/2)):0;
+      sc.totals[id]=(sc.totals[id]||0)+pts;sc.last[id]={p:pts,ok};
+    });
+    sc.done=[...(sc.done||[]),qi];
+    await write('game/scores',sc);
+  }
+  await write('game/state',Object.assign({},state,{phase:'reveal',correct,counts}));
+  revealing=false;
+}
+
+
+/* ---------- report: kept in host/r_<session> (host only), shown as tables, downloaded as Excel ---------- */
+function buildReport(){
+  if(!state||!state.session)return null;
+  const qs=questions.map(q=>({q:q.q||'',o:(q.o||[]).map(x=>x||''),c:+q.c||0,t:+q.t||20}));
+  const tot=(scores&&scores.session===state.session&&scores.totals)||{};
+  const ps=sesPlayers().map(([id,p])=>({id,name:p.name||'Partisipante',total:tot[id]||0,answers:p.answers||{}}));
+  return {session:state.session,title:qTitle(),at:Date.now(),done:(scores&&scores.session===state.session&&scores.done)||[],questions:qs,players:ps};
+}
+async function saveReport(){
+  const r=buildReport();if(!r||!r.players.length)return;repSaved[r.session]=true;
+  try{await db.doc('host/r_'+r.session).set(r)}catch(e){repSaved[r.session]=false}
+}
+const repPts=(q,a)=>a&&a.c===q.c?Math.round(1000*(1-Math.min(a.ms/(q.t*1000),1)/2)):0;
+function repRows(r){
+  return r.players.map(p=>{let ok=0,ans=0;r.questions.forEach((q,i)=>{const a=p.answers[i];if(a){ans++;if(a.c===q.c)ok++}});return Object.assign({},p,{ok,ans})})
+    .sort((a,b)=>b.total-a.total||b.ok-a.ok);
+}
+let repSel='';
+function repList(){
+  const cur=buildReport(),all=Object.assign({},reports);
+  if(cur&&cur.players.length)all['r_'+cur.session]=cur;
+  return Object.entries(all).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+}
+function showReport(){hold='report';lastKey='';repSel='';loadXLSX();saveReport();drawReport()}
+function fmtDate(t){try{return new Date(t).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function drawReport(){
+  const L=repList();if(!repSel&&L[0])repSel=L[0][0];
+  const r=(L.find(x=>x[0]===repSel)||[])[1];
+  let body='<p class="msg">Seidauk iha rezultadu. Halimar kuis ida uluk, depois report sei mosu iha ne\'e.</p>';
+  if(r){
+    const rows=repRows(r),nq=r.questions.length;
+    const qstat=r.questions.map((q,i)=>{let ok=0,n=0;r.players.forEach(p=>{const a=p.answers[i];if(a){n++;if(a.c===q.c)ok++}});return{ok,n}});
+    body=`<h2 class="rp-title">${esc(r.title||'')}</h2><div class="rp-sum"><span>👥 <b>${rows.length}</b> partisipante</span><span>❓ <b>${nq}</b> pergunta</span><span>🕒 ${esc(fmtDate(r.at))}</span></div>
+    <h3 class="rp-h">🏆 Ranking</h3><div class="rp-wrap"><table class="rp"><thead><tr><th>#</th><th>Naran</th><th>Pontu</th><th>Loos</th><th>Sala</th><th>La hatán</th></tr></thead><tbody>
+    ${rows.map((p,i)=>`<tr><td>${i+1}</td><td class="l">${esc(p.name)}</td><td><b>${p.total}</b></td><td>${p.ok}</td><td>${p.ans-p.ok}</td><td>${nq-p.ans}</td></tr>`).join('')}</tbody></table></div>
+    <h3 class="rp-h">❓ Pergunta</h3><div class="rp-wrap"><table class="rp"><thead><tr><th>No</th><th class="l">Pergunta</th><th class="l">Resposta loos</th><th>Loos</th><th>%</th></tr></thead><tbody>
+    ${r.questions.map((q,i)=>`<tr><td>${i+1}</td><td class="l">${esc(q.q)}</td><td class="l">${esc(q.o[q.c]||'')}</td><td>${qstat[i].ok}/${qstat[i].n}</td><td>${qstat[i].n?Math.round(qstat[i].ok/qstat[i].n*100):0}%</td></tr>`).join('')}</tbody></table></div>
+    <h3 class="rp-h">📋 Detalle resposta</h3><div class="rp-wrap"><table class="rp"><thead><tr><th class="l">Naran</th>${r.questions.map((q,i)=>`<th>P${i+1}</th>`).join('')}<th>Total</th></tr></thead><tbody>
+    ${rows.map(p=>`<tr><td class="l">${esc(p.name)}</td>${r.questions.map((q,i)=>{const a=p.answers[i];return a?`<td class="${a.c===q.c?'ok':'no'}">${a.c===q.c?'✓':'✗'} ${(a.ms/1000).toFixed(1)}s</td>`:'<td class="na">–</td>'}).join('')}<td><b>${p.total}</b></td></tr>`).join('')}</tbody></table></div>`;
+  }
+  const opts=L.map(([k,v])=>`<option value="${esc(k)}"${k===repSel?' selected':''}>${esc(v.title||'Kuis')} · ${esc(fmtDate(v.at))} · ${v.players.length} partisipante${state&&v.session===state.session?' (agora)':''}</option>`).join('');
+  lastKey='';setMain('h-report',`<div class="rp-page"><div class="rp-top"><h1 class="big" style="font-size:clamp(30px,4vw,44px);color:var(--gold);margin:0">📊 Report Kuis</h1>
+    <div class="row">${L.length>1?`<select id="repSel" aria-label="Hili sesaun">${opts}</select>`:''}
+    ${r?(dl?'<button data-a="repDl">⬇ Unduh Excel</button>':'<span class="msg" style="font-size:14px">Unduh la disponível iha view ne\'e</span>'):''}<button class="ghost" data-a="cancel">Fila</button></div></div>
+    <p class="msg" id="repMsg" style="min-height:22px;margin:6px 0"></p>${body}</div>`);
+  const sel=$('#repSel');if(sel)sel.onchange=()=>{repSel=sel.value;drawReport()};
+}
+let xlsxP=null;
+function loadXLSX(){return xlsxP||(xlsxP=new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const sc=document.createElement('script');sc.src='xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=()=>{xlsxP=null;no(new Error('xlsx'))};document.head.appendChild(sc)}))}
+async function downloadReport(){
+  const msg=$('#repMsg');const L=repList(),r=(L.find(x=>x[0]===repSel)||[])[1];if(!r||!dl)return;
+  try{
+    const X=await loadXLSX(),rows=repRows(r),wb=X.utils.book_new();
+    const rank=[['Kuis',r.title||''],['Data',fmtDate(r.at)],[],['No','Naran','Pontu total','Loos','Sala','La hatán']].concat(rows.map((p,i)=>[i+1,p.name,p.total,p.ok,p.ans-p.ok,r.questions.length-p.ans]));
+    const qsh=[['No','Pergunta','Opsaun A','Opsaun B','Opsaun C','Opsaun D','Resposta loos','Hatán loos','Hatán hotu','% loos']].concat(r.questions.map((q,i)=>{let ok=0,n=0;r.players.forEach(p=>{const a=p.answers[i];if(a){n++;if(a.c===q.c)ok++}});return[i+1,q.q,q.o[0]||'',q.o[1]||'',q.o[2]||'',q.o[3]||'',q.o[q.c]||'',ok,n,n?Math.round(ok/n*100):0]}));
+    const head=['Naran'];r.questions.forEach((q,i)=>head.push(`P${i+1} resposta`,`P${i+1} loos?`,`P${i+1} segundu`,`P${i+1} pontu`));head.push('Total');
+    const det=[head].concat(rows.map(p=>{const row=[p.name];r.questions.forEach((q,i)=>{const a=p.answers[i];row.push(a?(q.o[a.c]||['A','B','C','D'][a.c]):'',a?(a.c===q.c?'Loos':'Sala'):'La hatán',a?+(a.ms/1000).toFixed(1):'',repPts(q,a))});row.push(p.total);return row}));
+    const add=(name,aoa,w)=>{const ws=X.utils.aoa_to_sheet(aoa);ws['!cols']=w;X.utils.book_append_sheet(wb,ws,name)};
+    add('Ranking',rank,[{wch:5},{wch:32},{wch:12},{wch:8},{wch:8},{wch:10}]);
+    add('Pergunta',qsh,[{wch:5},{wch:50},{wch:18},{wch:18},{wch:18},{wch:18},{wch:20},{wch:10},{wch:10},{wch:8}]);
+    add('Detalle',det,[{wch:32}].concat(Array(head.length-1).fill({wch:12})));
+    const d=new Date(r.at||Date.now()),p2=n=>String(n).padStart(2,'0');
+    const safeT=String(r.title||'MSI TL Quiz').replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,60)||'MSI TL Quiz';
+    const fn=`Report ${safeT} ${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}.${p2(d.getMinutes())}.xlsx`;
+    const out=X.write(wb,{bookType:'xlsx',type:'array'});
+    msg.textContent='Prepara file…';await dl.save({filename:fn,data:out});msg.textContent='✓ Report rai ona: '+fn;
+  }catch(e){msg.textContent=e&&e.code==='declined'?'Unduh kansela.':e&&e.message==='xlsx'?'La konsege karrega ferramenta Excel. Haree internet no koko fali.':'La konsege unduh: '+((e&&(e.message||e.code))||e)}
+}
+
+
+/* ---------- several quizzes (each with its own title and questions), kept in host/quizzes; the one being played is copied to host/questions ---------- */
+const newId=()=>'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let migrating=false;
+async function migrateQuizzes(){
+  if(migrating||!quizzes||quizzes.length||!qLoaded||!questions.length)return;migrating=true;
+  try{await db.doc('host/quizzes').set({items:[{id:newId(),title:config.title||'Kuis 1',list:questions}]})}catch(e){}migrating=false;
+}
+function showSets(){hold='sets';lastKey='';drawSets()}
+function drawSets(){
+  const L=quizzes||[];const live=state&&state.phase&&state.phase!=='end';
+  const cards=L.map((k,i)=>`<div class="qs-card"><div class="qs-no">${i+1}</div><div class="qs-t"><b>${esc(k.title||'Kuis la iha títulu')}</b><span>${(k.list||[]).length} pergunta${state&&state.quizId===k.id?' · <em>uza ikus</em>':''}</span></div>
+    <div class="row"><button class="ghost" data-a="qEdit" data-id="${esc(k.id)}">✎ Edita</button><button class="ghost" data-a="qDel" data-id="${esc(k.id)}">🗑</button><button data-a="qGo" data-id="${esc(k.id)}" ${(k.list||[]).length?'':'disabled'}>▶ Loke lobi</button></div></div>`).join('');
+  lastKey='';setMain('h-sets',`<div class="qs-page"><div class="qs-top"><h1 class="big" style="font-size:clamp(30px,4vw,44px);color:var(--gold);margin:0">📚 Lista kuis</h1>
+    <div class="row"><button data-a="qNew">+ Kuis foun</button><button class="ghost" data-a="cancel">Fila</button></div></div>
+    <p class="msg" style="text-align:left">Prepara kuis barak (ezemplu Sesaun 1, Sesaun 2), kada ida ho títulu no pergunta rasik. Klik <b>▶ Loke lobi</b> atu hahú kuis ne'ebé Ita hakarak.${live?' <b>Atensaun:</b> kuis ida la\'o hela; loke lobi foun sei hapara kuis agora.':''}</p>
+    <div id="qsMsg" class="small"></div>${cards||'<p class="msg">Seidauk iha kuis. Klik <b>+ Kuis foun</b>.</p>'}</div>`);
+}
+async function startQuiz(id){
+  const k=(quizzes||[]).find(x=>x.id===id);if(!k||!(k.list||[]).length)return;
+  try{await db.doc('host/questions').set({list:k.list});questions=k.list}catch(e){$('#qsMsg').textContent='La konsege prepara: '+(e&&e.message||e);return}
+  hold='';const session=Date.now().toString(36);lastKey='';
+  await write('game/scores',{session,totals:{},last:{},done:[]});
+  await write('game/state',{session,phase:'lobby',title:k.title||'MSI TL Quiz',quizId:k.id});
+}
+let delArm='';
+async function delQuiz(id,btn){
+  if(delArm!==id){delArm=id;btn.textContent='Klik tan atu hamoos';setTimeout(()=>{if(delArm===id){delArm='';drawSets()}},3000);return}
+  delArm='';const items=(quizzes||[]).filter(x=>x.id!==id);
+  try{await db.doc('host/quizzes').set({items})}catch(e){$('#qsMsg').textContent='La konsege hamoos: '+(e&&e.message||e)}
+}
+
+
+// intro animation the first time a lobby appears: logo drops in, title pops in word by word, then the theme, steps and QR follow
+function introLobby(){
+  const sec=$('.lobby');if(!sec)return;if(!ready)return;sec.classList.add('intro');
+  const h=$('#lt');if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const box=h.parentElement;box.style.position='relative';
+    for(let i=0;i<14;i++){const sp=document.createElement('i');sp.className='spark';sp.textContent=['✦','✧','★','✦'][i%4];
+      sp.style.cssText=`left:${5+Math.random()*90}%;top:${10+Math.random()*45}%;--sd:${(.9+Math.random()*2.8).toFixed(2)}s;--ss:${(.6+Math.random()*1.1).toFixed(2)};color:${['var(--gold)','#f2b705','#7cc6f2','#ffffff'][i%4]}`;box.appendChild(sp)}}
+  setTimeout(()=>introSound(sec),0);
+  setTimeout(()=>sec.classList.add('intro-done'),9000);
+}
+
+
+// sound that follows the intro animation step by step (same timings as the CSS)
+function whoosh(d,v,w,up){const a=AC;if(!a||!soundOn||!BUS)return;const t=T0(w),src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=NOISE;f.type='bandpass';f.Q.value=2;
+  f.frequency.setValueAtTime(up?500:3500,t);f.frequency.exponentialRampToValueAtTime(up?4000:500,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.5);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(f);f.connect(g);out(g,true);src.start(t,Math.random());src.stop(t+d+.05)}
+function introSound(sec){
+  if(!soundOn||!AC||!BUS)return;
+  const words=[...sec.querySelectorAll('#lt .w')],td=parseFloat(getComputedStyle(sec).getPropertyValue('--td'))||2;
+  // 1. logo drops in
+  whoosh(.85,.2,0,false);kick(.6,.95);tone(N(48),.5,'sine',.18,.95);
+  // 2. right column slides in
+  whoosh(.9,.1,.4,true);
+  // 3. title, word by word: a rising melody, one note per word
+  const scale=[60,62,64,67,69,72,74,76,79,81,84,86];
+  words.forEach((w,i)=>{const d=parseFloat(w.style.getPropertyValue('--d'))||.75+i*.24,m=scale[Math.min(i,scale.length-1)];pluck(N(m),.5,.13,d+.2);tone(N(m+12),.25,'triangle',.05,d+.2,true);if(i%2===0)hat(.06,d+.2)});
+  const last=words.length?(parseFloat(words[words.length-1].style.getPropertyValue('--d'))||1)+.2:1.5;
+  chord([N(60),N(64),N(67),N(72)],1.4,.08,last+.35);kick(.5,last+.35);setTimeout(()=>say(qTitle()),(last+.6)*1000);
+  // 4. sparkles twinkle
+  sec.querySelectorAll('.spark').forEach((sp,i)=>{const sd=parseFloat(sp.style.getPropertyValue('--sd'))||1;tone(N([88,91,93,96][i%4]),.35,'sine',.05,sd+.6,true)});
+  // 5. theme slides in, 6. steps appear
+  whoosh(.85,.14,td,true);tone(N(72),.15,'triangle',.08,td+.7);tone(N(76),.15,'triangle',.08,td+.95);
+  // 7. QR zooms in with a hit, then glows twice
+  riser(.9,.14,td+.75);kick(.85,td+1.65);crash(.35,td+1.65);chord([N(65),N(69),N(72),N(77)],1.3,.09,td+1.65);
+  [td+2.4+1.2,td+2.4+3.6,td+2.4+6].forEach(t=>[84,88,91].forEach((m,i)=>tone(N(m),.3,'triangle',.06,t+i*.06,true)));
+}
+
+
+/* ---------- announcer voice (browser speech), heartbeat in the last seconds, dramatic podium ---------- */
+let voiceLang='tet';try{voiceLang=localStorage.getItem('msiQuiz.voice')||'tet'}catch(e){}
+const VLAB={tet:'Lian: Tetum',en:'Voice: English',id:'Suara: Indonesia',off:'Lian: Off'};
+const VTXT={
+ tet:{test:'Bondia! Hau mak aprezentadór kuis.',q:n=>`Pergunta ${n}!`,last:'Pergunta ikus!',c3:'Tolu',c2:'Rua',c1:'Ida',up:'Tempu remata!',ans:'Haree resposta loos!',drum:'Agora, ita hakarak hatene se mak manán!',p3:n=>`Fatin datoluk: ${n}!`,p2:n=>`Fatin daruak: ${n}!`,p1:n=>`No fatin dahuluk: ${n}! Parabéns!`},
+ en:{test:"Hello! I am your quiz host.",q:n=>`Question ${n}!`,last:'Final question!',c3:'Three',c2:'Two',c1:'One',up:"Time's up!",ans:"Here's the correct answer!",drum:"Now, let's find out who won!",p3:n=>`In third place: ${n}!`,p2:n=>`In second place: ${n}!`,p1:n=>`And the winner is: ${n}! Congratulations!`},
+ id:{test:'Halo! Saya pembawa acara kuis.',q:n=>`Pertanyaan ${n}!`,last:'Pertanyaan terakhir!',c3:'Tiga',c2:'Dua',c1:'Satu',up:'Waktu habis!',ans:'Ini jawaban yang benar!',drum:'Sekarang, kita lihat siapa pemenangnya!',p3:n=>`Juara tiga: ${n}!`,p2:n=>`Juara dua: ${n}!`,p1:n=>`Dan juara pertama: ${n}! Selamat!`}};
+const VLANG={tet:['pt-PT','pt-BR','pt'],en:['en-GB','en-US','en'],id:['id-ID','id','ms']};
+// when a display window is open in this browser, only the display speaks (no double voice)
+let dispSeen=0;const BC=window.BroadcastChannel?new BroadcastChannel('msiQuiz'):null;
+if(BC){BC.onmessage=e=>{if(e.data==='display')dispSeen=Date.now()};setInterval(()=>{if(display)BC.postMessage('display')},1500)}
+function pickVoice(){const vs=speechSynthesis.getVoices();for(const l of VLANG[voiceLang]||[]){const v=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(l.toLowerCase()));if(v)return v}return null}
+function say(text,opt){
+  if(!text||voiceLang==='off'||!soundOn||mode==='player'||!window.speechSynthesis)return;
+  if(!display&&Date.now()-dispSeen<5000)return;
+  try{if(!(opt&&opt.queue))speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=(VLANG[voiceLang]||['en'])[0];
+    u.rate=opt&&opt.rate||1;u.pitch=1.05;u.volume=1;speechSynthesis.speak(u)}catch(e){}
+}
+function sayKey(k,arg){const t=(VTXT[voiceLang]||{})[k];if(t)say(typeof t==='function'?t(arg):t,{rate:k[0]==='c'?1.1:1})}
+if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}}
+// heartbeat "lub-dub" and a rising tension tone in the last five seconds
+function heart(){if(!soundOn||!AC||!BUS||mode==='player')return;[[0,.9],[.16,.6]].forEach(([w,v])=>{const a=AC,t=T0(w),o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(38,t+.12);env(g,t,v*.7,.004,.2);o.connect(g);out(g);o.start(t);o.stop(t+.3)})}
+function tension(d){if(!soundOn||!AC||!BUS||mode==='player')return;const a=AC,t=T0(),o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();o.type='sawtooth';o2.type='sawtooth';o2.detune.value=12;
+  o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(440,t+d);o2.frequency.setValueAtTime(110,t);o2.frequency.exponentialRampToValueAtTime(440,t+d);lp.type='lowpass';lp.frequency.setValueAtTime(400,t);lp.frequency.exponentialRampToValueAtTime(3000,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+d*.9);g.gain.linearRampToValueAtTime(0,t+d);o.connect(lp);o2.connect(lp);lp.connect(g);out(g,true);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
+// crowd cheer: layered noise swells, claps and whistles
+function cheer(w,d){if(!soundOn||!AC||!BUS)return;const a=AC;[600,1100,1800,2600].forEach((f,i)=>{const t=T0(w),s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=NOISE;s.loop=true;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=1.2;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09/(i+1)+.02,t+.4);g.gain.setValueAtTime(.09/(i+1)+.02,t+d-1);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);out(g,true);s.start(t,Math.random());s.stop(t+d+.05)});
+  for(let i=0;i<Math.round(d*14);i++)clap(.08+Math.random()*.1,w+Math.random()*(d-.5));
+  for(let i=0;i<3;i++){const t=T0(w+.3+Math.random()*(d-1)),o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(1600,t);o.frequency.linearRampToValueAtTime(2600,t+.35);env(g,t,.05,.02,.45);o.connect(g);out(g,true);o.start(t);o.stop(t+.5)}}
+function drumroll(w,d,v){for(let t=0;t<d;t+=.05)snare((v||.1)*(.5+.5*t/d),w+t)}
+// the podium: 3rd, then 2nd, then 1st, each after a drum roll (timings match the .drama CSS)
+function podiumShow(){
+  const r=ranking();if(!soundOn||!AC||!BUS){return}
+  const nm=i=>r[i]?nameOf(r[i].id):'';
+  sayKey('drum');drumroll(.2,2.1,.12);
+  if(r[2]){kick(.9,2.4);crash(.35,2.4);chord([N(55),N(59),N(62)],.8,.1,2.4);setTimeout(()=>sayKey('p3',nm(2)),2500)}
+  drumroll(3.2,1.7,.13);
+  if(r[1]){kick(.9,5);crash(.4,5);chord([N(57),N(60),N(64)],.9,.11,5);setTimeout(()=>sayKey('p2',nm(1)),5100)}
+  drumroll(5.9,2.2,.16);riser(2.2,.2,5.9);
+  if(r[0]){setTimeout(()=>{SND.win()},8200);cheer(8.3,5);setTimeout(()=>sayKey('p1',nm(0)),8500)}
+}
+
+
+// sound starts by itself on the display (and on the host if it was left on): the browser only lets it play after the first click or key,
+// so until then a small banner asks for one click anywhere
+function sndHint(){
+  let h=document.getElementById('sndHint');
+  const need=soundOn&&ready&&(!AC||AC.state!=='running');
+  if(!need){if(h)h.remove();return}
+  if(!h){h=document.createElement('button');h.id='sndHint';h.type='button';h.textContent='🔊 Klik iha fatin ruma atu ativa son';
+    h.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9999;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#f2b705;color:#2a1a00;font:800 18px Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;animation:qrGlow 1.6s ease-in-out infinite';
+    document.body.appendChild(h)}
+}
+function unlockSnd(){if(!soundOn)return;ac();if(AC&&AC.state!=='running')AC.resume().then(sndHint,()=>{});setTimeout(sndHint,120)}
+addEventListener('pointerdown',unlockSnd,true);addEventListener('keydown',unlockSnd,true);
+if(soundOn){try{ac()}catch(e){}setTimeout(sndHint,400)}
+if(display)setTimeout(showReady,0);
+
+
+/* ---------- display start-up: one "Prontu" click fits the screen, goes full screen, turns sound on, then shows the lobby intro to the room ---------- */
+let ready=!display;
+// on the display, scale the whole page so the current screen fills the TV without scrolling
+let fitT=0;
+function fitDisplay(){
+  if(!display||!ready){document.body.style.zoom='';return}
+  document.body.style.zoom='';const kids=[...main.querySelectorAll(':scope > *, :scope > * > *')];const h=Math.max(400,...kids.map(k=>k.getBoundingClientRect().bottom))+24,w=Math.max(1000,(main.offsetWidth||1000)+36);
+  const z=Math.max(.55,Math.min(1.8,innerHeight/h,innerWidth/w));document.body.style.zoom=Math.abs(z-1)<.02?'':z.toFixed(3);
+}
+const fitSoon=()=>{clearTimeout(fitT);fitT=setTimeout(fitDisplay,60)};
+addEventListener('resize',fitSoon);document.addEventListener('fullscreenchange',()=>setTimeout(fitDisplay,150));
+function showReady(){
+  if(ready||document.getElementById('readyOv'))return;
+  const o=document.createElement('div');o.id='readyOv';o.setAttribute('role','dialog');o.setAttribute('aria-label','Prepara ekran');
+  o.innerHTML=`<div class="rd-box"><img src="logo.png" alt="MSI" class="rd-logo"><h1>Ekran display</h1>
+    <p>Book janela ne'e ba TV ka projetór. Depois klik <b>Prontu</b>:<br>ekran sei boot tomak, son ativa, no intro hatudu ba partisipante.</p>
+    <button type="button" id="readyGo">▶ Prontu</button><div class="rd-sz" id="rdSz"></div></div>`;
+  document.body.appendChild(o);
+  const sz=()=>{const e=document.getElementById('rdSz');if(e)e.textContent=`Ekran agora: ${screen.width}×${screen.height} · janela ${innerWidth}×${innerHeight}`};sz();addEventListener('resize',sz);
+  document.getElementById('readyGo').onclick=goReady;document.getElementById('readyGo').focus();
+}
+async function goReady(){
+  ready=true;const o=document.getElementById('readyOv');
+  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen()}catch(e){}
+  soundOn=true;ac();try{await AC.resume()}catch(e){}sndHint();
+  if(o){o.classList.add('out');setTimeout(()=>o.remove(),700)}
+  setTimeout(()=>{fitDisplay();tools.dataset.k='';lastKey='';render()},350);
+}
+
+
+/* ---------- presenter keys (host or display window): Space / → / Enter / PageDown = next step, works with a presentation clicker ---------- */
+let navBusy=false;
+async function nextStep(){
+  if(!isHost||!state||navBusy||hold)return;navBusy=true;
+  try{const ph=state.phase;
+    if(ph==='lobby'){if(questions.length)await goQuestion(0)}
+    else if(ph==='question')await reveal();
+    else if(ph==='reveal')await setState({phase:'board'});
+    else if(ph==='board'){if(state.qi+1>=state.total)await setState({phase:'end'});else await goQuestion(state.qi+1)}
+  }finally{setTimeout(()=>navBusy=false,700)}
+}
+addEventListener('keydown',e=>{
+  if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(document.getElementById('readyOv')||document.getElementById('ed')?.classList.contains('open'))return;
+  if([' ','ArrowRight','Enter','PageDown'].includes(e.key)){e.preventDefault();nextStep()}
+});
+
+/* ---------- timers ---------- */
+function tick(){
+  if(!state||state.phase!=='question')return;
+  if(mode==='host'&&lastKey.startsWith('h-q-')){
+    const left=Math.max(0,state.time-(Date.now()-state.startedAt)/1000);
+    const tm=$('#tm');if(tm)tm.textContent=Math.ceil(left);
+    const w=$('#tmw');if(w)w.style.setProperty('--p',(left/state.time*100)+'%');
+    const acn=answeredCount(),n=sesPlayers().length;
+    const sec=Math.ceil(left);if(sec!==lastSec){lastSec=sec;if(sec>0&&sec<=5){SND.tick();heart();if(sec===5)tension(5);if(sec<=3)sayKey('c'+sec)}}
+    if(!display&&isHost&&(left<=0||(n>0&&acn>=n)))reveal();
+  }
+  if(mode==='player'){
+    const sk=state.session+':'+state.qi;
+    if(lastKey==='p-q-'+sk){const left=state.time-(Date.now()-(seen[sk]||Date.now()))/1000;const t=$('#ptm');if(t)t.textContent=Math.max(0,Math.ceil(left))+' seg';if(left<=0)render()}
+  }
+}
+
+/* ---------- editor ---------- */
+let draft=[],draftLogo='';
+function drawLogo(){const i=$('#edLogo');i.src=draftLogo?'/_blob/'+encodeURIComponent(draftLogo):'logo.png';i.hidden=false;$('#edNoLogo').hidden=!draftLogo}
+$('#edNoLogo').onclick=()=>{draftLogo='';drawLogo()};
+$('#edFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$('#edLogoMsg');m.textContent='Upload hela…';
+  try{const as=await claude.use('assets');if(!as)throw new Error('upload la disponível');const r=await as.upload(f);draftLogo=r.id;drawLogo();m.textContent='Logo prontu. Klik Rai.'}catch(x){m.textContent='Upload la konsege: '+(x&&x.message||x)}e.target.value=''};
+function openEditor(id){
+  const k=id?(quizzes||[]).find(x=>x.id===id):null;editId=k?k.id:'';
+  draft=JSON.parse(JSON.stringify(k&&(k.list||[]).length?k.list:[{q:'',o:['','','',''],c:0,t:20}]));
+  $('#edTitle').value=k?(k.title||''):'Sesaun '+(((quizzes||[]).length)+1);draftLogo=config.logoId||'';drawLogo();
+  drawEditor();$('#ed').classList.add('open');$('#edMsg').textContent='';
+}
+function readEditor(){
+  document.querySelectorAll('.qcard').forEach((c,i)=>{
+    const d=draft[i];d.q=c.querySelector('textarea').value;
+    d.o=[...c.querySelectorAll('.opt input[type=text]')].map(x=>x.value);
+    const r=c.querySelector('.opt input[type=radio]:checked');d.c=r?+r.value:0;
+    d.t=+c.querySelector('select').value;
+  });
+}
+function drawEditor(){
+  $('#edList').innerHTML=draft.map((d,i)=>`<div class="qcard"><div class="top"><b>Pergunta ${i+1}</b><span class="row">
+    <select aria-label="Tempu">${[10,15,20,30,45,60].map(s=>`<option value="${s}" ${s===(d.t||20)?'selected':''}>${s} segundu</option>`).join('')}</select>
+    <button class="ghost" data-e="up" data-i="${i}" ${i?'':'disabled'}>↑</button><button class="ghost" data-e="del" data-i="${i}">Hamoos</button></span></div>
+    <textarea rows="2" placeholder="Hakerek pergunta">${esc(d.q)}</textarea>
+    <div class="opts">${[0,1,2,3].map(k=>`<label class="opt k${k}"><input type="radio" name="c${i}" value="${k}" ${(+d.c||0)===k?'checked':''} aria-label="Resposta loos"><input type="text" placeholder="Opsaun ${k+1}" value="${esc(d.o&&d.o[k])}"></label>`).join('')}</div></div>`).join('');
+}
+$('#edList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-e]');if(!b)return;readEditor();const i=+b.dataset.i;
+  if(b.dataset.e==='del')draft.splice(i,1);
+  if(b.dataset.e==='up'&&i>0)[draft[i-1],draft[i]]=[draft[i],draft[i-1]];
+  drawEditor();
+});
+$('#edAdd').onclick=()=>{readEditor();draft.push({q:'',o:['','','',''],c:0,t:20});drawEditor();const l=document.querySelectorAll('.qcard textarea');l[l.length-1].focus()};
+$('#edCancel').onclick=()=>$('#ed').classList.remove('open');
+$('#edSave').onclick=async()=>{
+  readEditor();
+  const list=draft.filter(d=>d.q.trim()&&d.o.filter(x=>x.trim()).length>=2);
+  const bad=list.find(d=>!(d.o[d.c]||'').trim());
+  if(bad){$('#edMsg').textContent='Iha pergunta ida ne\'ebé resposta loos sei mamuk: "'+bad.q.slice(0,40)+'"';return}
+  try{
+    const title=$('#edTitle').value.trim()||'Kuis';const items=JSON.parse(JSON.stringify(quizzes||[]));
+    const k=items.find(x=>x.id===editId);if(k){k.title=title;k.list=list}else{editId=newId();items.push({id:editId,title,list})}
+    await db.doc('host/quizzes').set({items});
+    if(state&&state.quizId===editId&&state.phase!=='end')await db.doc('host/questions').set({list});
+    if((config.logoId||'')!==draftLogo)await db.doc('game/config').set(Object.assign({},config,{logoId:draftLogo}));
+    $('#ed').classList.remove('open');showSets();
+  }catch(x){$('#edMsg').textContent='La konsege rai: '+(x&&x.message||x)}
+};
+}
+</script>
+</body>
+</html>
