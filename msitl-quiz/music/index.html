@@ -359,7 +359,7 @@ const bars=36;$('eq').innerHTML='<i></i>'.repeat(bars);const eqBars=[...$('eq').
 let eqT=0,phase=0;
 /* light show: flashes with the music. With the microphone on (TV laptop), it follows the real sound in the room;
    without it, it follows a simulated beat while a song is playing */
-let an=null,fbuf=null,lvlAvg=.05,flash=0,hue=0,lastBeat=0;
+let an=null,fbuf=null,lvlAvg=.05,flash=0,hue=0,lastBeat=0;let micLive=false,shownMic=false;
 async function micOn(){try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   const ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();an=ac.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.55;
   ac.createMediaStreamSource(st).connect(an);fbuf=new Uint8Array(an.frequencyBinCount);$('micB').textContent='🎤 Son reasaun: Liga';$('micB').classList.add('on');return true}
@@ -375,13 +375,14 @@ function eqLoop(ts){requestAnimationFrame(eqLoop);if($('show').hidden||ts-eqT<50
   /* beat = bass clearly above its recent average */
   lvlAvg+=(lv-lvlAvg)*.06;
   if(lv>.18&&lv>lvlAvg*1.28&&ts-lastBeat>180){lastBeat=ts;flash=Math.min(1,.5+(lv-lvlAvg)*2);hue=(hue+47)%360}
+  micLive=!!an&&lvlAvg>.12;if(micLive!==shownMic){shownMic=micLive;renderShow()}
   flash*=.86;const sh=$('show');
   sh.style.setProperty('--fl',flash.toFixed(3));sh.style.setProperty('--hue',hue);sh.style.setProperty('--lv',Math.min(1,lv*1.4).toFixed(3))}
 requestAnimationFrame(eqLoop);
 /* record motion: spins like a DJ deck, with a scratch every few seconds, and a glow that pulses on the beat */
 let ang=0,spd=0,lastT=0,nextScratch=0,scratchEnd=0;
 function deckLoop(t){requestAnimationFrame(deckLoop);const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;if($('show').hidden)return;
-  const on=!!now.playing,target=on?200:60;  /* always turning: slow while waiting, DJ speed while a song plays */
+  const on=!!now.playing||micLive,target=on?200:60;  /* always turning: slow while waiting, DJ speed while a song plays */
   if(on&&t>nextScratch){scratchEnd=t+900;nextScratch=t+7000+Math.random()*6000}
   if(on&&t<scratchEnd){const k=(scratchEnd-t)/900;spd=Math.sin(t/55)*900*k}
   else spd+=(target-spd)*Math.min(1,dt*(on?2.5:1.2));
@@ -390,7 +391,7 @@ function deckLoop(t){requestAnimationFrame(deckLoop);const dt=Math.min(.05,(t-la
 requestAnimationFrame(deckLoop);
 let shownSig='';
 function renderShow(){if($('show').hidden)return;const q=queue().filter(r=>r.id!==now.id);
-  const has=!!now.id;$('show').classList.toggle('playing',!!now.playing);$('liveT').textContent=now.playing?'LIVE':(now.id?'PAUZA':'OFF AIR');
+  const has=!!now.id;const isLive=!!now.playing||micLive;$('show').classList.toggle('playing',isLive);$('liveT').textContent=isLive?'LIVE':(now.id?'PAUZA':'OFF AIR');
   $('shK').textContent=has?(now.playing?'Agora toka':'Hein uitoan…'):(q.length?'Tuir mai dahuluk':'Hein múzika');
   const r=has?now:q[0];
   $('shTeam').textContent=r?r.team:'Christmas Party';
