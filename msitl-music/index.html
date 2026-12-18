@@ -84,8 +84,9 @@ ul.q li.done .t{text-decoration:line-through;color:var(--mute)}
 .sh-qr{margin-left:auto;background:#fff;border-radius:16px;padding:10px 10px 6px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .sh-qr #qr img,.sh-qr #qr canvas{width:clamp(100px,16vh,180px)!important;height:auto!important;display:block}
 .sh-qr span{display:block;color:#5c0913;font-weight:800;font-size:clamp(12px,1.6vh,16px);margin-top:4px}
-.sh-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4vw;align-items:center;min-height:0}
-.rec{width:min(36vw,46vh);aspect-ratio:1;border-radius:50%;position:relative;background:repeating-radial-gradient(circle,#151515 0 2px,#0b0b0b 2px 5px);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 3px #222}
+.sh-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4vw;align-items:center;min-height:0;overflow:hidden}
+.sh-now{min-width:0;max-height:100%;overflow:hidden}
+.rec{width:min(30vw,40vh);flex:none;aspect-ratio:1;border-radius:50%;position:relative;background:repeating-radial-gradient(circle,#151515 0 2px,#0b0b0b 2px 5px);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 3px #222}
 .rec::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(255,255,255,.14) 25%,transparent 32% 70%,rgba(255,255,255,.1) 75%,transparent 82%)}
 .rec .lab{position:absolute;inset:31%;border-radius:50%;background:var(--gold) center/cover;box-shadow:0 0 0 6px #f2c14e,0 0 0 10px #8a0f1e}
 .rec .lab::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#0b0b0b}
@@ -93,8 +94,8 @@ ul.q li.done .t{text-decoration:line-through;color:var(--mute)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sh-now .k{font-weight:900;color:var(--gold);font-size:clamp(18px,3vh,30px);margin:0}
 .team{display:inline-block;background:var(--gold);color:#3b0a10;font-weight:900;border-radius:999px;padding:.25em .9em;font-size:clamp(22px,4.4vh,44px);margin:1vh 0}
-.sh-title{font-family:"Berkshire Swash",Georgia,serif;font-size:clamp(34px,8.5vh,96px);line-height:1.05;margin:0;text-shadow:0 4px 18px rgba(0,0,0,.3);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.eq{display:flex;align-items:flex-end;gap:.5vw;height:14vh;margin-top:2.5vh}
+.sh-title{font-family:"Berkshire Swash",Georgia,serif;font-size:clamp(28px,6.4vh,80px);line-height:1.08;margin:0;text-shadow:0 4px 18px rgba(0,0,0,.3);display:-webkit-box;-webkit-line-clamp:2;overflow-wrap:anywhere;-webkit-box-orient:vertical;overflow:hidden}
+.eq{display:flex;align-items:flex-end;gap:.45vw;height:12vh;margin-top:2.5vh;overflow:hidden}
 .eq i{flex:1;max-width:28px;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,#f2c14e,#fff3c4);height:6%;transition:height .09s linear;box-shadow:0 0 14px rgba(242,193,78,.45)}
 .sh-next{background:rgba(0,0,0,.28);border-radius:22px;padding:1.6vh 2vw}
 .sh-next h2{color:var(--gold);font-size:clamp(22px,3.6vh,38px)}
@@ -156,8 +157,10 @@ ul.q li.done .t{text-decoration:line-through;color:var(--mute)}
         </div>
       </div>
       <div id="ytErr" class="warn" hidden></div>
+      <div id="extMsg" class="warn" hidden></div>
       <div class="tools">
-        <a class="btn alt" href="#display" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">📺 Loke janela display (TV)</a>
+        <button class="btn" id="extBtn" type="button">🖥️ Loke iha ekrã extend (TV)</button>
+        <a class="btn alt" href="#display" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">📺 Janela display</a>
         <button class="btn alt" id="logout" type="button">🚪 Sai</button>
       </div>
     </section>
@@ -212,7 +215,8 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 let dev=ls.get('mm.dev');if(!/^d_[a-f0-9]{20}$/.test(dev||'')){dev='d_'+[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('mm.dev',dev)}
 let mineIds=JSON.parse(ls.get('mm.mine')||'[]');
 let reqs=[],now={};
-const label=r=>r.title||'Múzika YouTube';
+const clean=t=>String(t||'').replace(/[_]+/g,' ').replace(/\s*[\[(][^\])]*(official|music|musik|video|lyric|audio|mv|hd|4k|clip)[^\])]*[\])]/gi,'').replace(/\b(official\s+)?((music|musik)\s+)?(video|clip)\b.*$/i,'').replace(/^[\s:|\-–]+|[\s:|\-–]+$/g,'').replace(/\s{2,}/g,' ').trim();
+const label=r=>clean(r.title)||r.title||'Múzika YouTube';
 
 // YouTube links: youtube.com/watch?v=, youtu.be/, /shorts/, /live/, music.youtube.com
 const ytId=u=>{try{const x=new URL(u.trim());const h=x.hostname.replace(/^(www|m|music)\./,'');
@@ -302,6 +306,15 @@ document.addEventListener('click',async e=>{if(!isDj)return;const b=e.target.clo
   else if(b.dataset.x){if(cur&&cur.id===id)return;b.disabled=true;await host('delete',id);loadAll()}
   else{await host('unplayed',id);loadAll()}});
 
+/* open the TV view on the second (extended) screen: Chrome/Edge place it there with Window management permission */
+$('extBtn').onclick=async()=>{const url=location.origin+location.pathname+'#display';let opts='popup,width=1280,height=720',moved=false;
+  try{if('getScreenDetails' in window){const sd=await window.getScreenDetails();const s=sd.screens.find(x=>x!==sd.currentScreen);
+    if(s){opts=`popup,left=${s.availLeft},top=${s.availTop},width=${s.availWidth},height=${s.availHeight}`;moved=true}}}catch(e){}
+  const w=window.open(url,'msitlMusicTV',opts);const m=$('extMsg');m.hidden=false;
+  m.innerHTML=!w?'⚠️ Browser bloka janela foun. Permite pop-up ba site ne\'e, depois klik fali.'
+    :moved?'✅ Display loke ona iha ekrã extend. Klik <b>▶ Prontu</b> iha TV atu tama ba fullscreen.'
+    :'ℹ️ Display loke ona iha janela foun. Book janela ne\'e ba TV (ka Win+Shift+→), depois klik <b>▶ Prontu</b>. Se ekrã TV la mosu, prime <b>Win+P → Extend</b>.'};
+
 /* ---------- TV display ---------- */
 const bars=36;$('eq').innerHTML='<i></i>'.repeat(bars);const eqBars=[...$('eq').children];
 let eqT=0,phase=0;
@@ -317,7 +330,7 @@ function renderShow(){if($('show').hidden)return;const q=queue().filter(r=>r.id!
   $('shK').textContent=has?(now.playing?'Agora toka':'Hein uitoan…'):(q.length?'Tuir mai dahuluk':'Hein múzika');
   const r=has?now:q[0];
   $('shTeam').textContent=r?r.team:'Christmas Party';
-  $('shTitle').textContent=r?(r.title||'Múzika YouTube'):'Scan QR no husu ita-nia múzika!';
+  $('shTitle').textContent=r?label(r):'Scan QR no husu ita-nia múzika!';
   $('lab').style.backgroundImage=r&&r.yt?`url("${thumb(r.yt)}")`:'';
   const list=has?q:q.slice(1);
   $('shList').innerHTML=list.length?list.slice(0,6).map((x,i)=>`<li><b>${i+1}</b><span>${esc(label(x))}</span><em>${esc(x.team)}</em></li>`).join(''):'<li class="empty"><span>La iha múzika tan iha lista.</span></li>'}
