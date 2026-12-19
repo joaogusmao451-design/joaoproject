@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback – General Meeting &amp; Teams Gathering 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0a8fd8;--blue2:#0b6fa8;--gold:#f2b705;--ink:#1d2b36;--mute:#5d6f7c;--card:#ffffff;--line:#d6e6f1;--bg:#eef6fb;--ok:#1b8a3a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff 0%,var(--bg) 60%,#dcecf7 100%);min-height:100vh}
+body::before{content:"";position:fixed;right:-60px;bottom:-40px;width:min(520px,80vw);height:min(720px,110vw);background:url(tree.png) no-repeat center/contain;opacity:.12;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+header img{height:64px}
+h1{font:700 clamp(26px,5vw,38px)/1.1 Fredoka,sans-serif;color:var(--blue);margin:12px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+.theme{font:600 14px/1.35 Fredoka,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#7b8790;border-left:4px solid var(--gold);padding-left:10px;margin:8px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(10,80,130,.06)}
+.card h2{font:600 21px Fredoka,sans-serif;margin:0 0 4px;color:var(--blue2)}
+.card .hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+label.f{display:block;font-weight:600;margin:12px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff;min-height:48px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(10,143,216,.35);outline-offset:1px;border-color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:600 16px Inter,sans-serif;border:0;border-radius:12px;min-height:48px;padding:0 18px;background:var(--blue);color:#fff;cursor:pointer}
+button.ghost{background:#e8f3fb;color:var(--blue2)}
+button:disabled{opacity:.5;cursor:default}
+.q{padding:12px 0;border-top:1px solid #edf3f8}
+.q:first-of-type{border-top:0}
+.q .t{font-weight:600}
+.q .m{font-size:13px;color:var(--mute)}
+.stars{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.stars button{min-width:48px;min-height:48px;padding:0;font-size:26px;line-height:1;background:#f3f8fc;color:#c9d5de;border:1.5px solid var(--line)}
+.stars button.on{color:var(--gold);background:#fff8e1;border-color:#f6d77a}
+.stars .na{font-size:13px;min-width:auto;padding:0 12px;color:var(--mute)}
+.stars .na.on{background:#eef1f3;color:var(--ink);border-color:#b9c4cc}
+.stars .lab{font-size:14px;color:var(--mute);margin-left:6px;min-width:110px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:#f3f8fc;color:var(--ink);border:1.5px solid var(--line)}
+.chips button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.anon{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:15px}
+.anon input{width:22px;height:22px}
+.sticky{position:sticky;bottom:12px;margin-top:18px;display:flex;justify-content:center}
+.sticky button{min-width:min(420px,100%);min-height:56px;font-size:18px;box-shadow:0 8px 24px rgba(10,111,168,.35)}
+.msg{color:var(--mute);text-align:center;min-height:22px}
+.err{color:#b3261e}
+.thanks{text-align:center;padding:30px 10px}
+.thanks .big{font-size:64px}
+.thanks h2{font:700 30px Fredoka,sans-serif;color:var(--blue)}
+.prog{height:8px;border-radius:99px;background:#e2edf5;overflow:hidden;margin:8px 0 0}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));width:0;transition:width .3s}
+/* admin */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font:700 30px Fredoka,sans-serif;color:var(--blue)}
+.kpi span{font-size:13px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 150px 52px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #edf3f8}
+.bar .b{height:14px;border-radius:99px;background:#e2edf5;overflow:hidden}
+.bar .b i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f59e0b)}
+.bar .v{text-align:right;font-weight:700}
+.bar .n{font-size:12px;color:var(--mute)}
+.cm{border-left:3px solid var(--gold);padding:6px 10px;margin:8px 0;background:#fffbea;border-radius:0 10px 10px 0}
+.cm small{color:var(--mute)}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tabs button{background:#e8f3fb;color:var(--blue2)}
+.tabs button.on{background:var(--blue);color:#fff}
+.itm{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #edf3f8}
+.itm input[type=checkbox]{width:22px;height:22px;flex:none}
+.itm .tm{font-size:13px;color:var(--mute);width:96px;flex:none}
+@media (max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 90px 44px}.stars .lab{min-width:0;width:100%;margin:4px 0 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style id="newlogo">/* new horizontal MSI Timor-Leste logo */header img{height:50px!important;max-width:90%}</style>
+<style id="tettheme">.theme .tet,.tet{white-space:normal!important}.tet{display:block;text-transform:none;font-style:italic;font-weight:600;letter-spacing:0;opacity:.9;font-size:.82em;margin-top:.15em;white-space:normal}</style>
+<style id="fbgate">.fbgate{position:fixed;inset:0;background:rgba(10,30,40,.6);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.fbgbox{background:#fff;border-radius:16px;padding:22px;max-width:360px;width:100%;font:15px system-ui}.fbgbox h2{margin:0 0 6px}.fbgbox input{width:100%;padding:11px;font-size:16px;border:1px solid #ccc;border-radius:10px;margin:10px 0;box-sizing:border-box}.fbgbox .r{display:flex;gap:12px;align-items:center}.fbgbox button{background:#0a6e7a;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:15px}.fbgbox .e{color:#b00020;min-height:1em}</style>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="fbshim.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="logo.png" alt="MSI Timor-Leste"></header>
+  <h1 id="ttl">Feedback – General Meeting &amp; Teams Gathering 2026</h1>
+  <p class="sub" id="dt">Segunda, 21 Dezembru 2026 · SOD Floor 3</p>
+  <p class="theme">Honoring our journey, celebrating our resilience and inspiring our future<span class="tet">(Rekuinese ita nia Journada, Selebra ita nia Resiliensia no Inspira ita nia Futuru)</span></p>
+  <div id="app"><div class="card"><p class="msg">Karrega hela…</p></div></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app');
+let db=null,user=null,me=null,isAdmin=false,dl=null,cfg=null,mine=null,all={},view='form',answers=null,adminTab='res';
+const ASPECTS=[['org','Organizasaun jerál atividade'],['venue','Fatin (SOD Floor 3)'],['food','Ai-han no hemu'],['time','Jestaun tempu / oras'],['fun','Divertimentu no atividade sosiál']];
+const FACE=['','😞 Aat','😕 Ladún di\'ak','🙂 Natoon','😀 Di\'ak','🤩 Di\'ak tebes'];
+const REC=[['sim','👍 Sim'],['karik','🤔 Karik'],['lae','👎 Lae']];
+const blank=()=>({name:'',anon:false,overall:0,aspects:{},items:{},like:'',improve:'',next:'',other:''});
+
+/* ---------- start ---------- */
+const failT=setTimeout(()=>{if(!db)app.innerHTML='<div class="card"><p class="msg err">La konsege liga ba dadus. Haree internet no loke fali pájina.</p></div>'},15000);
+(async()=>{
+  if(!window.claude||!claude.use)return;
+  db=await claude.use('db');user=await claude.use('user');
+  try{dl=await claude.use('downloads')}catch(e){dl=null}
+  clearTimeout(failT);
+  if(!db||!user){app.innerHTML='<div class="card"><h2>La konsege loke</h2><p class="hint">Haree internet no loke fali pájina.</p></div>';return}
+  me=await user.id();
+  try{isAdmin=!!(await user.canEdit())}catch(e){isAdmin=false}
+  if(isAdmin&&location.hash==='#admin')view='admin';
+  const onErr=e=>{app.innerHTML='<div class="card"><p class="msg err">La konsege lee dadus: '+esc(e&&e.message||e)+'</p></div>'};
+  db.doc('config/main').onSnapshot(s=>{cfg=s.exists?s.data():{items:[],open:true};render()},onErr);
+  db.doc('responses/'+me).onSnapshot(s=>{mine=s.exists?s.data():null;if(!answers)answers=mine?JSON.parse(JSON.stringify(mine)):blank();render()},()=>{if(!answers)answers=blank();render()});
+  if(isAdmin)db.collection('responses').onSnapshot(qs=>{const o={};qs.docs.forEach(d=>o[d.id]=d.data());all=o;if(view==='admin')render()},()=>{});
+})();
+addEventListener('hashchange',()=>{view=(isAdmin&&location.hash==='#admin')?'admin':'form';render()});
+
+const items=()=>((cfg&&cfg.items)||[]).filter(x=>x.show!==false);
+function render(){
+  if(!cfg||!answers)return;
+  if(view==='admin'&&isAdmin)return renderAdmin();
+  if(cfg.open===false&&!isAdmin){app.innerHTML='<div class="card thanks"><div class="big">🔒</div><h2>Feedback taka ona</h2><p class="hint">Obrigadu barak! Periodu atu fó feedback remata ona.</p></div>';return}
+  if(view==='thanks')return renderThanks();
+  renderForm();
+}
+
+/* ---------- participant form ---------- */
+function starsHTML(key,val,na){
+  let h='<div class="stars" role="radiogroup" aria-label="Valór">';
+  for(let i=1;i<=5;i++)h+=`<button type="button" class="${val>=i?'on':''}" data-k="${esc(key)}" data-v="${i}" role="radio" aria-checked="${val===i}" aria-label="${i} husi 5">★</button>`;
+  if(na)h+=`<button type="button" class="na ${val===-1?'on':''}" data-k="${esc(key)}" data-v="-1">La partisipa</button>`;
+  return h+`<span class="lab">${val>0?FACE[val]:val===-1?'—':''}</span></div>`;
+}
+function progress(){const its=items();const n=1+ASPECTS.length+its.length;let d=answers.overall?1:0;ASPECTS.forEach(([k])=>{if(answers.aspects[k])d++});its.forEach(x=>{if(answers.items[x.id])d++});return Math.round(d/n*100)}
+function renderForm(){
+  const its=items(),a=answers;
+  const keep=document.activeElement&&document.activeElement.id;
+  app.innerHTML=`
+  ${mine?'<div class="card" style="background:#eefaf1;border-color:#bfe5c9"><b>✓ Ita haruka ona feedback.</b> Ita bele muda no haruka fali.</div>':''}
+  <div class="card"><h2>👋 Ita-nia naran</h2><p class="hint">Opsionál. Se Ita hili anónimu, naran la sei hatudu iha rezultadu.</p>
+    <input type="text" id="fName" maxlength="60" placeholder="Hakerek Ita-nia naran" value="${esc(a.name)}" ${a.anon?'disabled':''}>
+    <label class="anon"><input type="checkbox" id="fAnon" ${a.anon?'checked':''}> Haruka nu'udar anónimu</label>
+    <div class="prog" aria-hidden="true"><i style="width:${progress()}%"></i></div></div>
+  <div class="card"><h2>⭐ Avaliasaun jerál</h2><p class="hint">Iha jerál, oinsá Ita-nia satisfasaun ho General Meeting &amp; Teams Gathering 2026?</p>
+    ${starsHTML('overall',a.overall)}
+    ${ASPECTS.map(([k,l])=>`<div class="q"><div class="t">${esc(l)}</div>${starsHTML('asp:'+k,a.aspects[k]||0)}</div>`).join('')}</div>
+  <div class="card"><h2>📅 Agenda loron nian</h2><p class="hint">Fó valór ba kada parte agenda. Se Ita la tuir, hili <b>La partisipa</b>.</p>
+    ${its.length?its.map(x=>`<div class="q"><div class="t">${esc(x.title)}</div><div class="m">${esc(x.start||'')}${x.end?'–'+esc(x.end):''}${x.lead?' · '+esc(x.lead):''}</div>${starsHTML('it:'+x.id,a.items[x.id]||0,true)}</div>`).join(''):'<p class="hint">Seidauk iha agenda.</p>'}</div>
+  <div class="card"><h2>💬 Ita-nia hanoin</h2>
+    <label class="f" for="fLike">Liafuan ida ne'ebé refleta ba tinan 2026?</label><textarea id="fLike" maxlength="1000">${esc(a.like)}</textarea>
+    <label class="f" for="fImp">Lisaun aprende ne'ebé Ita hakarak fahe iha tinan 2026?</label><textarea id="fImp" maxlength="1000">${esc(a.improve)}</textarea>
+    <label class="f" for="fNext">Saida mak Ita-nia espetativa ba tinan 2027?</label><textarea id="fNext" maxlength="1000">${esc(a.next)}</textarea>
+    <label class="f" for="fOther">Komentáriu jerál seluk</label><textarea id="fOther" maxlength="1000">${esc(a.other||'')}</textarea></div>
+  <p class="msg" id="fMsg"></p>
+  <div class="sticky"><button type="button" id="fSend">${mine?'Haruka fali feedback':'Haruka feedback'}</button></div>`;
+  if(keep&&document.getElementById(keep))document.getElementById(keep).focus();
+}
+function readText(){const g=id=>{const e=document.getElementById(id);return e?e.value:''};answers.name=g('fName').trim();answers.like=g('fLike');answers.improve=g('fImp');answers.next=g('fNext');answers.other=g('fOther')}
+app.addEventListener('click',async e=>{
+  if(view!=='form')return;
+  const s=e.target.closest('[data-k]');
+  if(s){readText();const k=s.dataset.k,v=+s.dataset.v;
+    if(k==='overall')answers.overall=v;else if(k.startsWith('asp:'))answers.aspects[k.slice(4)]=v;else if(k.startsWith('it:'))answers.items[k.slice(3)]=v;
+    const y=scrollY;renderForm();scrollTo(0,y);return}
+  const r=e.target.closest('[data-rec]');if(r){readText();answers.recommend=r.dataset.rec;const y=scrollY;renderForm();scrollTo(0,y);return}
+  if(e.target.id==='fSend')send();
+});
+app.addEventListener('change',e=>{if(e.target.id==='fAnon'){readText();answers.anon=e.target.checked;const y=scrollY;renderForm();scrollTo(0,y)}});
+let sending=false;
+async function send(){
+  if(sending)return;readText();const m=$('#fMsg');
+  if(!answers.overall){m.innerHTML='<span class="err">Favór fó valór ba <b>Avaliasaun jerál</b> (fitun 1–5).</span>';return}
+  sending=true;$('#fSend').disabled=true;m.textContent='Haruka hela…';
+  const doc={name:answers.anon?'':answers.name,anon:!!answers.anon,overall:answers.overall,aspects:answers.aspects,items:answers.items,like:answers.like.trim(),improve:answers.improve.trim(),next:answers.next.trim(),other:(answers.other||'').trim(),at:Date.now()};
+  try{await db.doc('responses/'+me).set(doc);view='thanks';render();scrollTo(0,0)}
+  catch(x){m.innerHTML='<span class="err">La konsege haruka: '+esc(x&&x.message||x)+'. Koko fali.</span>';$('#fSend').disabled=false}
+  sending=false;
+}
+function renderThanks(){
+  app.innerHTML=`<div class="card thanks"><div class="big">🎄🙏</div><h2>Obrigadu barak!</h2><p>Ita-nia feedback to'o ona. Ida ne'e ajuda ami halo atividade tinan oin di'ak liu tan.</p>
+  <p class="hint">Feliz Natál no Bon Anu Foun 2027!</p><button type="button" class="ghost" id="tBack">Haree ka muda feedback</button></div>`;
+  $('#tBack').onclick=()=>{view='form';render()};
+  confetti();
+}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:50';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);
+  const x=c.getContext('2d'),P=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*3,r:4+Math.random()*5,c:['#0a8fd8','#f2b705','#1b8a3a','#e53935'][Math.random()*4|0],a:Math.random()*6}));let t=0;
+  (function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.a+=.1;x.fillStyle=p.c;x.save();x.translate(p.x+Math.sin(p.a)*8,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()});if(++t<200)requestAnimationFrame(f);else c.remove()})()}
+
+/* ---------- admin: results, agenda list, export ---------- */
+const avg=a=>{const v=a.filter(x=>x>0);return v.length?v.reduce((s,x)=>s+x,0)/v.length:0};
+function stats(){
+  const R=Object.values(all),its=(cfg.items||[]);
+  return{R,n:R.length,overall:avg(R.map(r=>r.overall)),
+    asp:ASPECTS.map(([k,l])=>{const v=R.map(r=>(r.aspects||{})[k]||0);return{l,a:avg(v),c:v.filter(x=>x>0).length}}),
+    its:its.map(x=>{const v=R.map(r=>(r.items||{})[x.id]||0);return{x,a:avg(v),c:v.filter(x=>x>0).length,na:v.filter(x=>x===-1).length}}),
+    rec:REC.map(([k,l])=>({l,c:R.filter(r=>r.recommend===k).length}))}
+}
+const barRow=(l,a,c,sub)=>`<div class="bar"><div>${esc(l)}${sub?`<div class="n">${esc(sub)}</div>`:''}</div><div class="b"><i style="width:${a/5*100}%"></i></div><div class="v">${a?a.toFixed(1):'–'}<div class="n">${c} resp.</div></div></div>`;
+function renderAdmin(){
+  const S=stats(),open=cfg.open!==false;
+  let body='';
+  if(adminTab==='res'){
+    const sorted=[...S.its].filter(o=>o.x.show!==false).sort((a,b)=>b.a-a.a);
+    const cm=(k,t)=>{const L=S.R.filter(r=>(r[k]||'').trim()).sort((a,b)=>(b.at||0)-(a.at||0));return `<div class="card"><h2>${t} <small style="color:var(--mute);font:400 14px Inter">(${L.length})</small></h2>${L.length?L.map(r=>`<div class="cm">${esc(r[k])}<br><small>— ${esc(r.anon?'Anónimu':(r.name||'La iha naran'))}</small></div>`).join(''):'<p class="hint">Seidauk iha.</p>'}</div>`};
+    body=`<div class="kpis"><div class="kpi"><b>${S.n}</b><span>Feedback simu ona</span></div><div class="kpi"><b>${S.overall?S.overall.toFixed(1):'–'} ★</b><span>Avaliasaun jerál (husi 5)</span></div></div>
+      <div class="card"><h2>⭐ Aspetu atividade</h2>${S.asp.map(o=>barRow(o.l,o.a,o.c)).join('')}</div>
+      <div class="card"><h2>📅 Agenda (husi valór aas ba ki'ik)</h2>${sorted.map(o=>barRow(o.x.title,o.a,o.c,`${o.x.start||''}${o.x.end?'–'+o.x.end:''}${o.na?' · '+o.na+' la partisipa':''}`)).join('')||'<p class="hint">Seidauk iha.</p>'}</div>
+      ${cm('like','💬 Liafuan ida ba tinan 2026')}${cm('improve','📘 Lisaun aprende iha tinan 2026')}${cm('next','🎯 Espetativa ba tinan 2027')}${cm('other','📝 Komentáriu jerál seluk')}`;
+  }else{
+    body=`<div class="card"><h2>📅 Lista agenda iha formuláriu</h2><p class="hint">Hili parte agenda ne'ebé partisipante bele fó valór. Lista ne'e mai husi artefak Agenda.</p>
+      ${(cfg.items||[]).map(x=>`<label class="itm"><input type="checkbox" data-show="${esc(x.id)}" ${x.show!==false?'checked':''}><span class="tm">${esc(x.start||'')}${x.end?'–'+esc(x.end):''}</span><span>${esc(x.title)}</span></label>`).join('')}</div>
+      <div class="card"><h2>🔒 Formuláriu</h2><p class="hint">Bainhira taka, partisipante la bele haruka feedback tan.</p><button type="button" id="aOpen" class="${open?'ghost':''}">${open?'Taka formuláriu':'Loke fali formuláriu'}</button></div>`;
+  }
+  app.innerHTML=`<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">📊 Rezultadu feedback</h2><span class="hint" style="margin:0">Formuláriu: ${open?'🟢 loke':'🔴 taka'}</span></div>
+    <div class="row">${dl?'<button type="button" id="aXls">⬇ Unduh Excel</button>':''}<button type="button" class="ghost" id="aForm">Haree formuláriu</button></div></div>
+    <div class="tabs"><button type="button" data-tab="res" class="${adminTab==='res'?'on':''}">Rezultadu</button><button type="button" data-tab="set" class="${adminTab==='set'?'on':''}">Konfigurasaun</button></div>
+    <p class="msg" id="aMsg"></p>${body}`;
+}
+app.addEventListener('click',async e=>{
+  if(view!=='admin')return;
+  const t=e.target.closest('[data-tab]');if(t){adminTab=t.dataset.tab;renderAdmin();return}
+  if(e.target.id==='aForm'){location.hash='';return}
+  if(e.target.id==='aXls'){exportXls();return}
+  if(e.target.id==='aOpen'){try{await db.doc('config/main').set(Object.assign({},cfg,{open:cfg.open===false}))}catch(x){$('#aMsg').textContent='La konsege rai: '+(x&&x.message||x)}}
+});
+app.addEventListener('change',async e=>{
+  const id=e.target.dataset&&e.target.dataset.show;if(!id||view!=='admin')return;
+  const its=(cfg.items||[]).map(x=>x.id===id?Object.assign({},x,{show:e.target.checked}):x);
+  try{await db.doc('config/main').set(Object.assign({},cfg,{items:its}))}catch(x){$('#aMsg').textContent='La konsege rai: '+(x&&x.message||x)}
+});
+let xlsxP=null;
+function loadXLSX(){return xlsxP||(xlsxP=new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const s=document.createElement('script');s.src='xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxP=null;no(new Error('xlsx'))};document.head.appendChild(s)}))}
+async function exportXls(){
+  const m=$('#aMsg');
+  try{
+    m.textContent='Prepara file…';const X=await loadXLSX(),S=stats(),wb=X.utils.book_new(),its=items();S.its=S.its.filter(o=>o.x.show!==false);
+    const add=(n,aoa,w)=>{const ws=X.utils.aoa_to_sheet(aoa);if(w)ws['!cols']=w.map(x=>({wch:x}));X.utils.book_append_sheet(wb,ws,n)};
+    add('Rezumu',[['Feedback – General Meeting & Teams Gathering 2026'],[],['Feedback simu',S.n],['Avaliasaun jerál (1-5)',+S.overall.toFixed(2)],[],['Aspetu','Média (1-5)','Resposta'],...S.asp.map(o=>[o.l,+o.a.toFixed(2),o.c])],[40,14,12]);
+    add('Agenda',[['Oras','Atividade','Responsavel','Média (1-5)','Resposta','La partisipa'],...S.its.map(o=>[`${o.x.start||''}-${o.x.end||''}`,o.x.title,o.x.lead||'',o.a?+o.a.toFixed(2):'',o.c,o.na])],[13,60,34,12,10,12]);
+    const head=['Data','Naran','Jerál',...ASPECTS.map(a=>a[1]),...its.map(x=>`${x.start||''} ${x.title}`),'Liafuan ba 2026','Lisaun aprende 2026','Espetativa 2027','Komentáriu jerál'];
+    const rows=S.R.sort((a,b)=>(a.at||0)-(b.at||0)).map(r=>[r.at?new Date(r.at).toLocaleString('pt-PT'):'',r.anon?'Anónimu':(r.name||''),r.overall||'',...ASPECTS.map(([k])=>(r.aspects||{})[k]||''),...its.map(x=>{const v=(r.items||{})[x.id];return v===-1?'La partisipa':(v||'')}),r.like||'',r.improve||'',r.next||'',r.other||'']);
+    add('Resposta hotu',[head,...rows],[18,24,8,...ASPECTS.map(()=>14),...its.map(()=>14),40,40,40,12]);
+    const out=X.write(wb,{bookType:'xlsx',type:'array'}),d=new Date(),p=n=>String(n).padStart(2,'0');
+    await dl.save({filename:`Feedback General Meeting Teams Gathering 2026 ${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.xlsx`,data:out});
+    m.textContent='✓ File rai ona.';
+  }catch(x){m.textContent=x&&x.code==='declined'?'Unduh kansela.':'La konsege unduh: '+((x&&(x.message||x.code))||x)}
+}
+}
+</script>
+</body>
+</html>
