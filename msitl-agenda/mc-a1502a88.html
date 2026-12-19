@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Agenda MC – General Meeting & Teams Gathering 2026</title>
+<style>
+:root{--blue:#0a8fd8;--blue2:#0b6fa8;--gold:#f2b705;--ink:#1d2b36;--mute:#5d6f7c;--line:#d6e6f1;--bg:#eef6fb;--red:#c0392b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff 0%,var(--bg) 60%,#dcecf7 100%);min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top img{height:40px}
+.badge{background:#0d2b4a;color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;border-radius:8px;padding:4px 10px}
+.clock{font-weight:800;font-size:28px;color:var(--blue2);font-variant-numeric:tabular-nums}
+h1{font-size:clamp(20px,4.5vw,28px);line-height:1.2;color:var(--blue);margin:8px 0 2px}
+.sub{color:var(--mute);margin:0 0 10px;font-size:14px}
+.prev{background:#fff7d6;border:1px solid #f2d36b;color:#6b5200;border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+.now{background:#0d2b4a;color:#fff;border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:0 8px 24px rgba(13,43,74,.25)}
+.now .lab{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--gold)}
+.now .tt{font-size:clamp(20px,4.6vw,28px);font-weight:800;line-height:1.2;margin:4px 0 6px}
+.now .ld{font-size:16px;color:#cfe3f2}
+.now .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:10px;flex-wrap:wrap}
+.now .tm{font-weight:700;color:#cfe3f2}
+.left{font-size:clamp(28px,7vw,44px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.left small{display:block;font-size:12px;font-weight:700;color:#9fc0d8;letter-spacing:.06em;text-align:right}
+.left.warn{color:var(--gold)}.left.over{color:#ff8a7a}
+.bar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--gold)}
+.next{background:#fff;border:2px dashed var(--blue);border-radius:16px;padding:12px 16px;margin:10px 0}
+.next .lab{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--blue)}
+.next .tt{font-weight:800;font-size:18px;margin:2px 0}
+.next .ld{color:var(--mute);font-size:14px}
+h2{font-size:16px;color:var(--blue2);margin:18px 0 6px;letter-spacing:.04em;text-transform:uppercase}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:78px 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+li .t{font-weight:800;color:var(--blue2);font-variant-numeric:tabular-nums;line-height:1.25}
+li .t small{display:block;font-weight:600;color:var(--mute)}
+li .ti{font-weight:700;line-height:1.3}
+li .ld{color:#33454f;font-size:14px;margin-top:3px}
+li .nt{display:inline-block;font-size:12px;background:#f1f7fc;color:var(--blue2);border-radius:99px;padding:1px 9px;margin-top:5px}
+li.cur{border:2px solid var(--gold);background:#fffbea}
+li.past{opacity:.5}
+li.gap{background:transparent;border:1px dashed #b9cbd8;color:var(--mute);font-size:14px;padding:8px 12px}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin-top:16px}
+.fs{position:fixed;right:14px;bottom:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;padding:12px 16px;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="logo.png" alt="MSI Timor-Leste"><span class="badge">🎤 MC</span><span class="clock" id="clk">--:--</span></div>
+  <h1>Agenda MC – General Meeting &amp; Teams Gathering 2026</h1>
+  <p class="sub">Segunda, 21 Dezembru 2026 · SOD Floor 3 · MC: Ati &amp; Agus</p>
+  <div id="pv"></div>
+  <div id="now"></div>
+  <div id="nxt"></div>
+  <h2>Agenda kompletu</h2>
+  <ol id="list"></ol>
+  <p class="foot">Pájina ida ne'e ba MC de'it · oras tuir Dili (UTC+9)</p>
+</div>
+<button class="fs" id="fs" type="button">⛶ Ekran kompletu</button>
+<script>
+const ITEMS=[{"start": "08:15", "end": "08:30", "title": "Registration digital", "lead": "Administration Team: Dwi, Clara, Cris, Borbosa, Lizia · MC: Ati & Agus", "note": "SOD Floor 3"}, {"start": "08:30", "end": "08:45", "title": "Opening Remarks and Welcome", "lead": "Country Director", "note": "SOD Floor 3"}, {"start": "08:45", "end": "09:00", "title": "Photo Session", "lead": "All Staff", "note": ""}, {"start": "09:00", "end": "10:00", "title": "Organizational Performance Review and Key Achievements 2026", "lead": "SMT (dr. Amelia, Dra Aida, Mana Lina, Mana Zyzy, Mana Sandy, Mana Rita)", "note": "SOD Floor 3"}, {"start": "10:00", "end": "10:20", "title": "GEDSI, AFB Compliance, Code of Conduct, Safeguarding (QUIS)", "lead": "Human Resources – Finance · Prezenta parcel ba staff 5 besar", "note": "SOD Floor 3"}, {"start": "10:20", "end": "10:45", "title": "Coffee Break", "lead": "All Staff", "note": "SOD Floor 3 Outside"}, {"start": "10:45", "end": "11:15", "title": "Short Message husi CD · Celebrating 20 Years of MSITL: Milestones, Impact and Growth · Long-Service Recognition Awards (15 tinan, 14 pesoas)", "lead": "Intrega: dra Amelia, Mana Sandy, Mana Brigita Lutan · Representative (koa cake): Mana Densy, Mana Riana, Mana Ani, Maun Luis, Maun Kris, Emilo, Mana Joana, Tonilio · MC", "note": "SOD Floor 3"}, {"start": "11:15", "end": "11:30", "title": "\"Twenty Years Together\" Multimedia Presentation", "lead": "Communications Team", "note": "SOD Floor 3"}, {"start": "11:45", "end": "12:00", "title": "Long-Service Recognition Awards (10 tinan, 11 pesoas)", "lead": "Human Resources · Ema fó: dr Aida, Mana Lina, Mana Zyzy · 6 certificate representative: Outreach, SOD, PSS, MS L · Casual simu 6 (RAEOA + South la tuir)", "note": "SOD Floor 3"}, {"start": "12:00", "end": "12:30", "title": "Recognition Awards (2 Star Award + 2 Farewell Certificate)", "lead": "Human Resources · Represent Star Award: Maun Nelio & Mana Sika HNGV · Represent farewell: Mana Fanny & dra Dwi", "note": "SOD Floor 2"}, {"start": "12:30", "end": "13:30", "title": "Lunch", "lead": "All Staff", "note": "SOD Floor 3"}, {"start": "13:30", "end": "14:00", "title": "Safety & Security Message · Opening Dance-social gathering-cross gift", "lead": "Maun Ade Moniz · Committee, All team", "note": "SOD Floor 3"}, {"start": "14:00", "end": "15:00", "title": "Opening Dance-social gathering-cross gift", "lead": "Entertainment & Staff Activities Team", "note": "SOD Floor 3"}, {"start": "15:00", "end": "15:15", "title": "Dance-social gathering-cross gift", "lead": "Human Resources", "note": "SOD Floor 3"}, {"start": "15:15", "end": "17:00", "title": "Dance-social gathering-cross gift", "lead": "Entertainment & Staff Activities Team", "note": "SOD Floor 3"}, {"start": "17:00", "end": "17:10", "title": "Reflection tinan 2026 · Closing Remarks", "lead": "Country Director", "note": "SOD Floor 3"}, {"start": "17:10", "end": "17:30", "title": "Cleaning", "lead": "All Staff", "note": "SOD Floor 3"}];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mn=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+const pad=n=>String(n).padStart(2,'0');
+const mmss=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad(m)}:${pad(x)}`:`${pad(m)}:${pad(x)}`};
+let lastCur=-2;
+function tick(){
+  const d=new Date(Date.now()+9*3600e3),day=d.toISOString().slice(0,10),secs=d.getUTCHours()*3600+d.getUTCMinutes()*60+d.getUTCSeconds(),cm=secs/60;
+  document.getElementById('clk').textContent=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds());
+  document.getElementById('pv').innerHTML=day==='2026-12-21'?'':`<div class="prev">Pré-vizualizasaun: ohin la'ós 21 Dezembru. "Agora" tuir oras ohin nian, atu MC bele koko.</div>`;
+  let cur=ITEMS.findIndex(x=>cm>=mn(x.start)&&cm<mn(x.end));
+  const nextI=ITEMS.findIndex(x=>mn(x.start)>cm);
+  const N=document.getElementById('now');
+  if(cur>=0){const x=ITEMS[cur],tot=(mn(x.end)-mn(x.start))*60,left=mn(x.end)*60-secs,pct=Math.min(100,(1-left/tot)*100);
+    N.innerHTML=`<div class="now"><div class="lab">● AGORA</div><div class="tt">${esc(x.title)}</div>${x.lead?`<div class="ld">👤 ${esc(x.lead)}</div>`:''}
+    <div class="row"><div class="tm">${esc(x.start)}–${esc(x.end)}${x.note?' · 📍 '+esc(x.note):''}</div><div class="left ${left<=120?'warn':''}">${mmss(left)}<small>TEMPU SEI IHA</small></div></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }else if(nextI>=0){const x=ITEMS[nextI];N.innerHTML=`<div class="now"><div class="lab">⏳ HEIN</div><div class="tt">Sesaun tuir mai hahú iha ${esc(x.start)}</div><div class="row"><div class="tm">${esc(x.title)}</div><div class="left">${mmss(mn(x.start)*60-secs)}<small>HAHÚ IHA</small></div></div></div>`}
+  else N.innerHTML=`<div class="now"><div class="lab">✓ REMATA</div><div class="tt">Agenda loron nian remata ona. Obrigadu!</div></div>`;
+  const nx=cur>=0?ITEMS[cur+1]:null;
+  document.getElementById('nxt').innerHTML=nx?`<div class="next"><div class="lab">TUIR MAI · ${esc(nx.start)}–${esc(nx.end)}</div><div class="tt">${esc(nx.title)}</div>${nx.lead?`<div class="ld">👤 ${esc(nx.lead)}</div>`:''}${mn(nx.start)>mn(ITEMS[cur].end)?`<div class="ld">⚠️ Iha intervalu ${esc(ITEMS[cur].end)}–${esc(nx.start)}</div>`:''}</div>`:'';
+  if(cur!==lastCur){
+    let h='';ITEMS.forEach((x,i)=>{if(i&&mn(x.start)>mn(ITEMS[i-1].end))h+=`<li class="gap">⏸ Intervalu ${esc(ITEMS[i-1].end)}–${esc(x.start)}</li>`;
+      const st=i===cur?'cur':cm>=mn(x.end)?'past':'';
+      h+=`<li class="${st}" id="it${i}"><div class="t">${esc(x.start)}<small>– ${esc(x.end)}</small></div><div><div class="ti">${esc(x.title)}</div>${x.lead?`<div class="ld">👤 ${esc(x.lead)}</div>`:''}${x.note?`<span class="nt">📍 ${esc(x.note)}</span>`:''}</div></li>`});
+    document.getElementById('list').innerHTML=h;lastCur=cur}
+}
+tick();setInterval(tick,1000);
+document.getElementById('fs').onclick=()=>{const e=document.documentElement;(document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen||e.webkitRequestFullscreen).call(e)).catch?.(()=>{})};
+try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{})})}catch(e){}
+</script>
+</body>
+</html>
