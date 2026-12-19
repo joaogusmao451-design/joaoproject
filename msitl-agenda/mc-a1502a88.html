@@ -41,6 +41,9 @@ li .ld{color:#33454f;font-size:14px;margin-top:3px}
 li .nt{display:inline-block;font-size:12px;background:#f1f7fc;color:var(--blue2);border-radius:99px;padding:1px 9px;margin-top:5px}
 li.cur{border:2px solid var(--gold);background:#fffbea}
 li.past{opacity:.5}
+.st{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;border-radius:6px;padding:1px 8px;margin-bottom:4px}
+.st.done{background:#e3f4e8;color:#1b6b34}.st.cur{background:var(--gold);color:#3a2a00}.st.nx{background:#e1f0fb;color:var(--blue2)}.st.wait{background:#eef1f4;color:#6b7c88}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px;font-size:13px}.sum span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-weight:700}
 li.gap{background:transparent;border:1px dashed #b9cbd8;color:var(--mute);font-size:14px;padding:8px 12px}
 .foot{color:var(--mute);font-size:12px;text-align:center;margin-top:16px}
 .fs{position:fixed;right:14px;bottom:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;padding:12px 16px;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
@@ -55,6 +58,7 @@ li.gap{background:transparent;border:1px dashed #b9cbd8;color:var(--mute);font-s
   <div id="now"></div>
   <div id="nxt"></div>
   <h2>Agenda kompletu</h2>
+  <div class="sum" id="sum"></div>
   <ol id="list"></ol>
   <p class="foot">Pájina ida ne'e ba MC de'it · oras tuir Dili (UTC+9)</p>
 </div>
@@ -80,11 +84,12 @@ function tick(){
   else N.innerHTML=`<div class="now"><div class="lab">✓ REMATA</div><div class="tt">Agenda loron nian remata ona. Obrigadu!</div></div>`;
   const nx=cur>=0?ITEMS[cur+1]:null;
   document.getElementById('nxt').innerHTML=nx?`<div class="next"><div class="lab">TUIR MAI · ${esc(nx.start)}–${esc(nx.end)}</div><div class="tt">${esc(nx.title)}</div>${nx.lead?`<div class="ld">👤 ${esc(nx.lead)}</div>`:''}${mn(nx.start)>mn(ITEMS[cur].end)?`<div class="ld">⚠️ Iha intervalu ${esc(ITEMS[cur].end)}–${esc(nx.start)}</div>`:''}</div>`:'';
-  if(cur!==lastCur){
+  const key=cur+'/'+nextI;if(key!==lastCur){
     let h='';ITEMS.forEach((x,i)=>{if(i&&mn(x.start)>mn(ITEMS[i-1].end))h+=`<li class="gap">⏸ Intervalu ${esc(ITEMS[i-1].end)}–${esc(x.start)}</li>`;
-      const st=i===cur?'cur':cm>=mn(x.end)?'past':'';
-      h+=`<li class="${st}" id="it${i}"><div class="t">${esc(x.start)}<small>– ${esc(x.end)}</small></div><div><div class="ti">${esc(x.title)}</div>${x.lead?`<div class="ld">👤 ${esc(x.lead)}</div>`:''}${x.note?`<span class="nt">📍 ${esc(x.note)}</span>`:''}</div></li>`});
-    document.getElementById('list').innerHTML=h;lastCur=cur}
+      const st=i===cur?'cur':cm>=mn(x.end)?'past':'';const ni=cur>=0?cur+1:nextI;const chip=i===cur?'<span class="st cur">● AGORA</span>':cm>=mn(x.end)?'<span class="st done">✓ REMATA</span>':i===ni?'<span class="st nx">⏭ TUIR MAI</span>':'<span class="st wait">⏳ SEIDAUK</span>';
+      h+=`<li class="${st}" id="it${i}"><div class="t">${esc(x.start)}<small>– ${esc(x.end)}</small></div><div>${chip}<div class="ti">${esc(x.title)}</div>${x.lead?`<div class="ld">👤 ${esc(x.lead)}</div>`:''}${x.note?`<span class="nt">📍 ${esc(x.note)}</span>`:''}</div></li>`});
+    document.getElementById('list').innerHTML=h;lastCur=key;
+    const dn=ITEMS.filter(x=>cm>=mn(x.end)).length;document.getElementById('sum').innerHTML=`<span>✓ Remata: ${dn}</span><span>● Agora: ${cur>=0?1:0}</span><span>⏳ Seidauk: ${ITEMS.length-dn-(cur>=0?1:0)}</span><span>Totál: ${ITEMS.length}</span>`}
 }
 tick();setInterval(tick,1000);
 document.getElementById('fs').onclick=()=>{const e=document.documentElement;(document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen||e.webkitRequestFullscreen).call(e)).catch?.(()=>{})};
