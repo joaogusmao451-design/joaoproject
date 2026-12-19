@@ -149,7 +149,7 @@ function renderForm(){
     ${starsHTML('overall',a.overall)}
     ${ASPECTS.map(([k,l])=>`<div class="q"><div class="t">${esc(l)}</div>${starsHTML('asp:'+k,a.aspects[k]||0)}</div>`).join('')}</div>
   <div class="card"><h2>📅 Agenda loron nian</h2><p class="hint">Fó valór ba kada parte agenda. Se Ita la tuir, hili <b>La partisipa</b>.</p>
-    ${its.length?its.map(x=>`<div class="q"><div class="t">${esc(x.title)}</div><div class="m">${esc(x.start||'')}${x.end?'–'+esc(x.end):''}${x.lead?' · '+esc(x.lead):''}</div>${starsHTML('it:'+x.id,a.items[x.id]||0,true)}</div>`).join(''):'<p class="hint">Seidauk iha agenda.</p>'}</div>
+    ${its.length?its.map(x=>`<div class="q"><div class="t">${esc(x.title)}</div><div class="m">${esc(x.start||'')}${x.end?'–'+esc(x.end):''}</div>${starsHTML('it:'+x.id,a.items[x.id]||0,true)}</div>`).join(''):'<p class="hint">Seidauk iha agenda.</p>'}</div>
   <div class="card"><h2>💬 Ita-nia hanoin</h2>
     <label class="f" for="fLike">Liafuan ida ne'ebé refleta ba tinan 2026?</label><textarea id="fLike" maxlength="1000">${esc(a.like)}</textarea>
     <label class="f" for="fImp">Lisaun aprende ne'ebé Ita hakarak fahe iha tinan 2026?</label><textarea id="fImp" maxlength="1000">${esc(a.improve)}</textarea>
