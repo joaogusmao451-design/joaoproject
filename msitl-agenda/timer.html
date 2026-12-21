@@ -7,7 +7,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 body.warn{background:#f2b705;color:#2b1d00}body.end{background:#c0392b;animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{background:#7a1d14}}
 @media (prefers-reduced-motion:reduce){body.end{animation:none}}
-</style></head><body><div id="t">--:--</div><div id="n"></div>
+</style></head><body><div id="t">--:--</div><div id="n"></div><div id="cd" style="position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:9"><video id="v" src="countdown10.mp4" preload="auto" playsinline style="width:100%;height:100%;object-fit:contain"></video></div>
 <script>
 const ITEMS=[{"start": "08:15", "end": "09:05", "title": "Registration digital"}, {"start": "09:05", "end": "09:12", "title": "Opening Remarks and Welcome"}, {"start": "09:12", "end": "09:27", "title": "Photo Session"}, {"start": "10:31", "end": "10:47", "title": "Coffee Break"}, {"start": "10:47", "end": "11:05", "title": "Organizational Performance Review and Key Achievements 2026"}, {"start": "11:05", "end": "11:25", "title": "GEDSI, AFB Compliance, Code of Conduct, Safeguarding (QUIS)"}, {"start": "11:25", "end": "11:55", "title": "Short Message husi CD · Celebrating 20 Years of MSITL: Milestones, Impact and Growth · Long-Service Recognition Awards (15 tinan, 14 pesoas)"}, {"start": "11:55", "end": "12:10", "title": "\"Twenty Years Together\" Multimedia Presentation"}, {"start": "12:10", "end": "12:25", "title": "Long-Service Recognition Awards (10 tinan, 11 pesoas)"}, {"start": "12:25", "end": "12:55", "title": "Recognition Awards (2 Star Award + 2 Farewell Certificate)"}, {"start": "12:55", "end": "13:55", "title": "Lunch"}, {"start": "13:55", "end": "14:25", "title": "Safety & Security Message · Opening Dance-social gathering-cross gift"}, {"start": "14:25", "end": "15:25", "title": "Opening Dance-social gathering-cross gift"}, {"start": "15:25", "end": "15:40", "title": "Dance-social gathering-cross gift"}, {"start": "15:40", "end": "17:00", "title": "Dance-social gathering-cross gift"}, {"start": "17:00", "end": "17:10", "title": "Reflection tinan 2026 · Closing Remarks"}, {"start": "17:10", "end": "17:30", "title": "Cleaning"}];
 const mn=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};const pad=n=>String(n).padStart(2,'0');
@@ -19,13 +19,16 @@ function tick(){const d=new Date(Date.now()+9*3600e3),secs=d.getUTCHours()*3600+
   if(!cur){document.getElementById('t').textContent=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());document.getElementById('n').textContent='';document.body.className='';return}
   left=mn(cur.end)*60-secs;name=cur.title}
  const T=document.getElementById('t'),N=document.getElementById('n');
- if(lastLeft!==null&&lastLeft>0&&left<=0)ring();lastLeft=left;
+ if(lastLeft!==null&&lastLeft>10&&left<=10&&left>7){playCd();vDone=true}
+ if(lastLeft!==null&&lastLeft>0&&left<=0&&!vDone)ring();if(left>10)vDone=false;lastLeft=left;
  if(left<=0){T.textContent='TEMPU REMATA';T.style.fontSize='min(13vw,40vh)';N.textContent=name;document.body.className='end';return}
  T.style.fontSize='';const m=Math.floor(left/60),s=left%60;T.textContent=(m>=60?Math.floor(m/60)+':'+pad(m%60):pad(m))+':'+pad(s);N.textContent=name;
  document.body.className=left<=120?'end':left<=600?'warn':''}
 
 /* bell when time runs out (click once on the page to allow sound) */
-let ac=null,lastLeft=null;const unlock=()=>{try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
+let ac=null,lastLeft=null,vDone=false;const cdB=document.getElementById('cd'),V=document.getElementById('v');V.addEventListener('ended',()=>cdB.style.display='none');cdB.addEventListener('dblclick',()=>{V.pause();cdB.style.display='none'});
+function playCd(){cdB.style.display='flex';V.currentTime=0;const pr=V.play();if(pr)pr.catch(()=>{V.muted=true;V.play().catch(()=>{})})}
+addEventListener('keydown',e=>{if(e.key==='c'||e.key==='C')playCd()});const unlock=()=>{try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
 function ring(){if(!ac)unlock();if(!ac)return;const t0=ac.currentTime+.05,o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o2.type='square';g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.22,t0+.05);for(let i=0;i<4;i++){const t=t0+i*.9;o.frequency.setValueAtTime(600,t);o.frequency.exponentialRampToValueAtTime(1400,t+.45);o.frequency.exponentialRampToValueAtTime(600,t+.9);o2.frequency.setValueAtTime(601,t);o2.frequency.exponentialRampToValueAtTime(1401,t+.45);o2.frequency.exponentialRampToValueAtTime(601,t+.9)}g.gain.setValueAtTime(.22,t0+3.5);g.gain.linearRampToValueAtTime(0,t0+3.65);const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3000;o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(ac.destination);o.start(t0);o2.start(t0);o.stop(t0+3.7);o2.stop(t0+3.7)}
 tick();setInterval(tick,1000);
 </script></body></html>
