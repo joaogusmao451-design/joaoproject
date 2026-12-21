@@ -32,9 +32,9 @@ function tick(){const d=new Date(Date.now()+9*3600e3),secs=d.getUTCHours()*3600+
   if(!cur){document.getElementById('t').textContent=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());document.getElementById('n').textContent='';setCls('');return}
   left=mn(cur.end)*60-secs;name=cur.title}
  const T=document.getElementById('t'),N=document.getElementById('n');
- if(!man&&lastLeft!==null&&lastLeft>10&&left<=10&&left>7){playCd();vDone=true}
+ /* video off */
  if(lastLeft!==null&&lastLeft>0&&left<=0&&!vDone)ring();if(left>10)vDone=false;lastLeft=left;
- if(left<=0){T.textContent='TEMPU REMATA';T.style.fontSize='min(13vw,40vh)';N.textContent=name;setCls('end');return}
+ if(left<=0){T.textContent='TEMPU HOTU';T.style.fontSize='min(13vw,40vh)';N.textContent=name;setCls('end');return}
  T.style.fontSize='';const m=Math.floor(left/60),s=left%60;T.textContent=(m>=60?Math.floor(m/60)+':'+pad(m%60):pad(m))+':'+pad(s);N.textContent=name;
  setCls(man?(left<=5?'end':''):(left<=120?'end':left<=600?'warn':''))}
 
