@@ -7,8 +7,21 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 body.warn{background:#f2b705;color:#2b1d00}body.end{background:#c0392b;animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{background:#7a1d14}}
 @media (prefers-reduced-motion:reduce){body.end{animation:none}}
-</style></head><body><div id="t">--:--</div><div id="n"></div><div id="cd" style="position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:9"><video id="v" src="countdown10.mp4" preload="auto" playsinline style="width:100%;height:100%;object-fit:contain"></video></div>
+#pipB{position:fixed;right:14px;bottom:14px;z-index:5;border:0;border-radius:12px;padding:10px 16px;font:700 15px system-ui;background:rgba(255,255,255,.15);color:inherit;cursor:pointer}#pipB:hover{background:rgba(255,255,255,.3)}
+#box{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+</style></head><body><div id="box"><div id="t">--:--</div><div id="n"></div></div><button id="pipB" type="button" title="Timer kiik iha leten window hotu">📌 Mini timer</button><div id="cd" style="position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:9"><video id="v" src="countdown10.mp4" preload="auto" playsinline style="width:100%;height:100%;object-fit:contain"></video></div>
 <script>
+
+let pipWin=null;function setCls(c){document.body.className=c;if(pipWin&&!pipWin.closed)pipWin.document.body.className=c}
+/* Mini timer: a small window that stays on top of every other window (Chrome / Edge). */
+document.getElementById('pipB').onclick=async()=>{const box=document.getElementById('box');
+  if(window.documentPictureInPicture){try{pipWin=await documentPictureInPicture.requestWindow({width:340,height:170});
+    [...document.styleSheets].forEach(ss=>{try{const st=pipWin.document.createElement('style');st.textContent=[...ss.cssRules].map(r=>r.cssText).join('\n');pipWin.document.head.appendChild(st)}catch(e){}});
+    const st=pipWin.document.createElement('style');st.textContent='#t{font-size:min(30vw,62vh)!important}#n{font-size:min(7vw,14vh)!important;margin-top:1vh}';pipWin.document.head.appendChild(st);
+    pipWin.document.body.className=document.body.className;pipWin.document.body.appendChild(box);
+    pipWin.addEventListener('pagehide',()=>{document.body.insertBefore(box,document.getElementById('pipB'));pipWin=null});return}catch(e){}}
+  window.open(location.href,'msitlMini','popup,width=340,height=180');};
+
 const ITEMS=[{"start": "08:15", "end": "09:05", "title": "Registration digital"}, {"start": "09:05", "end": "09:12", "title": "Opening Remarks and Welcome"}, {"start": "09:12", "end": "09:27", "title": "Photo Session"}, {"start": "10:31", "end": "10:47", "title": "Coffee Break"}, {"start": "10:47", "end": "11:05", "title": "Organizational Performance Review and Key Achievements 2026"}, {"start": "11:05", "end": "11:25", "title": "GEDSI, AFB Compliance, Code of Conduct, Safeguarding (QUIS)"}, {"start": "11:25", "end": "11:55", "title": "Short Message husi CD · Celebrating 20 Years of MSITL: Milestones, Impact and Growth · Long-Service Recognition Awards (15 tinan, 14 pesoas)"}, {"start": "11:55", "end": "12:10", "title": "\"Twenty Years Together\" Multimedia Presentation"}, {"start": "12:10", "end": "12:25", "title": "Long-Service Recognition Awards (10 tinan, 11 pesoas)"}, {"start": "12:25", "end": "12:55", "title": "Recognition Awards (2 Star Award + 2 Farewell Certificate)"}, {"start": "12:55", "end": "13:55", "title": "Lunch"}, {"start": "13:55", "end": "14:25", "title": "Safety & Security Message · Opening Dance-social gathering-cross gift"}, {"start": "14:25", "end": "15:25", "title": "Opening Dance-social gathering-cross gift"}, {"start": "15:25", "end": "15:40", "title": "Dance-social gathering-cross gift"}, {"start": "15:40", "end": "17:00", "title": "Dance-social gathering-cross gift"}, {"start": "17:00", "end": "17:10", "title": "Reflection tinan 2026 · Closing Remarks"}, {"start": "17:10", "end": "17:30", "title": "Cleaning"}];
 const mn=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};const pad=n=>String(n).padStart(2,'0');
 /* ?min=10 runs a simple 10-minute countdown instead of following the agenda */
@@ -16,14 +29,14 @@ const q=new URLSearchParams(location.search),man=Number(q.get('min'))||0,t0=Date
 function tick(){const d=new Date(Date.now()+9*3600e3),secs=d.getUTCHours()*3600+d.getUTCMinutes()*60+d.getUTCSeconds();let left,name;
  if(man){left=man*60-Math.floor((Date.now()-t0)/1000);name='Tempu sei iha'}
  else{const cm=secs/60,cur=ITEMS.find(x=>cm>=mn(x.start)&&cm<mn(x.end))||[...ITEMS].reverse().find(x=>cm>=mn(x.end)&&cm<mn(x.end)+5);
-  if(!cur){document.getElementById('t').textContent=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());document.getElementById('n').textContent='';document.body.className='';return}
+  if(!cur){document.getElementById('t').textContent=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());document.getElementById('n').textContent='';setCls('');return}
   left=mn(cur.end)*60-secs;name=cur.title}
  const T=document.getElementById('t'),N=document.getElementById('n');
  if(!man&&lastLeft!==null&&lastLeft>10&&left<=10&&left>7){playCd();vDone=true}
  if(lastLeft!==null&&lastLeft>0&&left<=0&&!vDone)ring();if(left>10)vDone=false;lastLeft=left;
- if(left<=0){T.textContent='TEMPU REMATA';T.style.fontSize='min(13vw,40vh)';N.textContent=name;document.body.className='end';return}
+ if(left<=0){T.textContent='TEMPU REMATA';T.style.fontSize='min(13vw,40vh)';N.textContent=name;setCls('end');return}
  T.style.fontSize='';const m=Math.floor(left/60),s=left%60;T.textContent=(m>=60?Math.floor(m/60)+':'+pad(m%60):pad(m))+':'+pad(s);N.textContent=name;
- document.body.className=man?(left<=5?'end':''):(left<=120?'end':left<=600?'warn':'')}
+ setCls(man?(left<=5?'end':''):(left<=120?'end':left<=600?'warn':''))}
 
 /* bell when time runs out (click once on the page to allow sound) */
 let ac=null,lastLeft=null,vDone=false;const cdB=document.getElementById('cd'),V=document.getElementById('v');V.addEventListener('ended',()=>cdB.style.display='none');cdB.addEventListener('dblclick',()=>{V.pause();cdB.style.display='none'});
